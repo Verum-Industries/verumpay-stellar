@@ -1,0 +1,200 @@
+{
+  "network": "testnet",
+  "rpc_url": "https://soroban-testnet.stellar.org",
+  "horizon_url": "https://horizon-testnet.stellar.org",
+  "contracts": {
+    "vkes_vault_15c3_3": "CBLPTNMR73S3BGEHN3DZ67CP6AMRFX4EATYGPVDIUJIFTHDPIO4UIKOX",
+    "agro_settle_ewr": "CCWWOOREW3LROO5YOZOFH66FWWAQHGEOCIMMZDVE6AYO3C66GL4QFL4B",
+    "sec_perp_engine": "CDIRQTFRG643O7L4N64X2N24QCZCV3RGCQXLYJ7Q7GOYCCEYYWHSXF2H"
+  },
+  "accounts": {
+    "admin": "GATL7TBRAB3FMKHDUIZIGFFGDWAZS5FNMY2DRYN54XPWVOD5KYAHPKRK",
+    "coop": "GDC74L2ORK4EIY4UYSMZX5TFLCTXK3DXXA72SSVX5HSIAD6J3N5ZQ575",
+    "farmer": "GCM2TFHC7N5K5F7P57BEXYNPSOCST3JP725AXD6HY65H5U4CVBOJFSBQ",
+    "trader": "GAMZOCWUNSNAZ6TVUIUUHFHEMACNMCG4NSCQPXCQOKQN76CQLWDRM2X7"
+  },
+  "transactions": [
+    {
+      "step": "deploy_vkes_vault_15c3_3",
+      "contract": "CBLPTNMR73S3BGEHN3DZ67CP6AMRFX4EATYGPVDIUJIFTHDPIO4UIKOX",
+      "tx_hash": "a125a415ce20a6fbfaff206bfcf13197065183adda301eb7715e92639a916468",
+      "status": "SUCCESS"
+    },
+    {
+      "step": "deploy_agro_settle_ewr",
+      "contract": "CCWWOOREW3LROO5YOZOFH66FWWAQHGEOCIMMZDVE6AYO3C66GL4QFL4B",
+      "tx_hash": "ada917a6455c7d5d0a0c3ba6834a69d1bb983ce8ce149ee89068b5ea82a05603",
+      "status": "SUCCESS"
+    },
+    {
+      "step": "deploy_sec_perp_engine",
+      "contract": "CDIRQTFRG643O7L4N64X2N24QCZCV3RGCQXLYJ7Q7GOYCCEYYWHSXF2H",
+      "tx_hash": "12120ae2f88eceecf04a669705fb91a54e273928a27159377f92239f34996492",
+      "status": "SUCCESS"
+    },
+    {
+      "step": "init_vault",
+      "contract": "CBLPTNMR73S3BGEHN3DZ67CP6AMRFX4EATYGPVDIUJIFTHDPIO4UIKOX",
+      "function": "initialize",
+      "tx_hash": "df994de09b63ad48e28bfae81cfef7621d53f5af46e12eb51c73d5a3cc1212fa",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/df994de09b63ad48e28bfae81cfef7621d53f5af46e12eb51c73d5a3cc1212fa",
+      "output": "",
+      "status": "SUCCESS"
+    },
+    {
+      "step": "mint_vkes_50k",
+      "contract": "CBLPTNMR73S3BGEHN3DZ67CP6AMRFX4EATYGPVDIUJIFTHDPIO4UIKOX",
+      "function": "mint_vkes",
+      "tx_hash": "34693e888b5f6cfdd1a92438cd972b1388bc5af83fb9df32790118617862efd6",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/34693e888b5f6cfdd1a92438cd972b1388bc5af83fb9df32790118617862efd6",
+      "output": "",
+      "status": "SUCCESS"
+    },
+    {
+      "step": "p2p_transfer_2500",
+      "contract": "CBLPTNMR73S3BGEHN3DZ67CP6AMRFX4EATYGPVDIUJIFTHDPIO4UIKOX",
+      "function": "p2p_transfer",
+      "tx_hash": "ebf6bc9ad037fb94586e505b106fe3c2075225eba15cab2a04e7051bf95e9684",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/ebf6bc9ad037fb94586e505b106fe3c2075225eba15cab2a04e7051bf95e9684",
+      "output": "",
+      "status": "SUCCESS"
+    },
+    {
+      "step": "lock_margin_15k",
+      "contract": "CBLPTNMR73S3BGEHN3DZ67CP6AMRFX4EATYGPVDIUJIFTHDPIO4UIKOX",
+      "function": "lock_margin",
+      "tx_hash": "a848e927c2c019d15135dfd8315305c87762371e2e44b8577f8e74ee526ebf46",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/a848e927c2c019d15135dfd8315305c87762371e2e44b8577f8e74ee526ebf46",
+      "output": "",
+      "status": "SUCCESS"
+    },
+    {
+      "step": "settle_margin_15c3_3",
+      "contract": "CBLPTNMR73S3BGEHN3DZ67CP6AMRFX4EATYGPVDIUJIFTHDPIO4UIKOX",
+      "function": "settle_margin",
+      "tx_hash": "3f9b35368f6a492e32644fa7e0bd6314281fe4bcacdd7b018352f01a65319679",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/3f9b35368f6a492e32644fa7e0bd6314281fe4bcacdd7b018352f01a65319679",
+      "output": "",
+      "status": "SUCCESS"
+    },
+    {
+      "step": "verify_reserves_15c3_3",
+      "contract": "CBLPTNMR73S3BGEHN3DZ67CP6AMRFX4EATYGPVDIUJIFTHDPIO4UIKOX",
+      "function": "verify_reserves",
+      "tx_hash": null,
+      "explorer_url": null,
+      "output": "{\"customer_liabilities_cents\":\"4985000\",\"fee_treasury_cents\":\"10000\",\"insurance_fund_cents\":\"5000\",\"p2p_tx_count\":1,\"solvent\":true,\"total_reserve_cents\":\"5000000\"}",
+      "status": "SUCCESS"
+    },
+    {
+      "step": "init_agro",
+      "contract": "CCWWOOREW3LROO5YOZOFH66FWWAQHGEOCIMMZDVE6AYO3C66GL4QFL4B",
+      "function": "initialize",
+      "tx_hash": "687355491d05e1c04f86e785561042c9fadb29bda1491ddb87319b49e7703555",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/687355491d05e1c04f86e785561042c9fadb29bda1491ddb87319b49e7703555",
+      "output": "",
+      "status": "SUCCESS"
+    },
+    {
+      "step": "register_nyeri_coop",
+      "contract": "CCWWOOREW3LROO5YOZOFH66FWWAQHGEOCIMMZDVE6AYO3C66GL4QFL4B",
+      "function": "register_coop",
+      "tx_hash": "a1618766106fabe76445da8fa8cec4403e968e20a24773062e189a6cdab9e3c5",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/a1618766106fabe76445da8fa8cec4403e968e20a24773062e189a6cdab9e3c5",
+      "output": "",
+      "status": "SUCCESS"
+    },
+    {
+      "step": "agro_atomic_split_101",
+      "contract": "CCWWOOREW3LROO5YOZOFH66FWWAQHGEOCIMMZDVE6AYO3C66GL4QFL4B",
+      "function": "settle_delivery",
+      "tx_hash": "409f0f1758383d7020a8821769555d904ec268503924894fe7149c0c12859fb5",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/409f0f1758383d7020a8821769555d904ec268503924894fe7149c0c12859fb5",
+      "output": "{\"commodity\":\"TEA-GREEN-LEAF\",\"coop\":\"GDC74L2ORK4EIY4UYSMZX5TFLCTXK3DXXA72SSVX5HSIAD6J3N5ZQ575\",\"coop_fee_cents\":\"300000\",\"delivery_id\":101,\"farmer\":\"GCM2TFHC7N5K5F7P57BEXYNPSOCST3JP725AXD6HY65H5U4CVB",
+      "status": "SUCCESS"
+    },
+    {
+      "step": "mint_ewr_7001",
+      "contract": "CCWWOOREW3LROO5YOZOFH66FWWAQHGEOCIMMZDVE6AYO3C66GL4QFL4B",
+      "function": "mint_ewr",
+      "tx_hash": "db69392167533b260fe03d54c38a90db9f0ac4076cd11b301ca2f26ad7634ec1",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/db69392167533b260fe03d54c38a90db9f0ac4076cd11b301ca2f26ad7634ec1",
+      "output": "{\"appraised_cents\":\"10000000\",\"commodity\":\"COFFEE-AA\",\"credit_drawn_cents\":\"0\",\"ewr_id\":7001,\"farmer\":\"GCM2TFHC7N5K5F7P57BEXYNPSOCST3JP725AXD6HY65H5U4CVBOJFSBQ\",\"floor_hedged\":false,\"pledged\":false,\"w",
+      "status": "SUCCESS"
+    },
+    {
+      "step": "pledge_ewr_65pct_ltv",
+      "contract": "CCWWOOREW3LROO5YOZOFH66FWWAQHGEOCIMMZDVE6AYO3C66GL4QFL4B",
+      "function": "pledge_ewr_credit",
+      "tx_hash": "5fa58a975130ef4353f951f7b187c711cef2cd037edcc8432a0b55d2b3a82500",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/5fa58a975130ef4353f951f7b187c711cef2cd037edcc8432a0b55d2b3a82500",
+      "output": "{\"appraised_cents\":\"10000000\",\"commodity\":\"COFFEE-AA\",\"credit_drawn_cents\":\"6500000\",\"ewr_id\":7001,\"farmer\":\"GCM2TFHC7N5K5F7P57BEXYNPSOCST3JP725AXD6HY65H5U4CVBOJFSBQ\",\"floor_hedged\":false,\"pledged\":tr",
+      "status": "SUCCESS"
+    },
+    {
+      "step": "init_perp_engine",
+      "contract": "CDIRQTFRG643O7L4N64X2N24QCZCV3RGCQXLYJ7Q7GOYCCEYYWHSXF2H",
+      "function": "initialize",
+      "tx_hash": "f109b7222bf7053cbd5a0c3b740392a66e58bf154a4843fccc9013b349a72ab2",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/f109b7222bf7053cbd5a0c3b740392a66e58bf154a4843fccc9013b349a72ab2",
+      "output": "",
+      "status": "SUCCESS"
+    },
+    {
+      "step": "register_scom_perp",
+      "contract": "CDIRQTFRG643O7L4N64X2N24QCZCV3RGCQXLYJ7Q7GOYCCEYYWHSXF2H",
+      "function": "register_market",
+      "tx_hash": "da9fd579d07165fda30fc5bc81d26c4e9a00c5e688399c86484b38c2984b6960",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/da9fd579d07165fda30fc5bc81d26c4e9a00c5e688399c86484b38c2984b6960",
+      "output": "{\"asset_class\":\"NseEquity\",\"best_ask_cents\":\"3406\",\"best_bid_cents\":\"3404\",\"initial_margin_bps\":\"5000\",\"luld_halted\":false,\"maint_margin_bps\":\"2500\",\"mark_price_cents\":\"3405\",\"market_hours\":true,\"prio",
+      "status": "SUCCESS"
+    },
+    {
+      "step": "register_tea_perp",
+      "contract": "CDIRQTFRG643O7L4N64X2N24QCZCV3RGCQXLYJ7Q7GOYCCEYYWHSXF2H",
+      "function": "register_market",
+      "tx_hash": "b9fecdad01918813f69d01241fc47d83730bc320a0589103213a84f11bc3ae82",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/b9fecdad01918813f69d01241fc47d83730bc320a0589103213a84f11bc3ae82",
+      "output": "{\"asset_class\":\"CommodityBasket\",\"best_ask_cents\":\"31241\",\"best_bid_cents\":\"31239\",\"initial_margin_bps\":\"2000\",\"luld_halted\":false,\"maint_margin_bps\":\"1000\",\"mark_price_cents\":\"31240\",\"market_hours\":t",
+      "status": "SUCCESS"
+    },
+    {
+      "step": "open_scom_reg_t_2x",
+      "contract": "CDIRQTFRG643O7L4N64X2N24QCZCV3RGCQXLYJ7Q7GOYCCEYYWHSXF2H",
+      "function": "open_position",
+      "tx_hash": "50d1714d9543e1fb1b2bb31fe7902686dc3b8622ae29a4a5fa11726db113c396",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/50d1714d9543e1fb1b2bb31fe7902686dc3b8622ae29a4a5fa11726db113c396",
+      "output": "{\"fee_bps\":\"15\",\"fee_cents\":\"1500\",\"fill_price_cents\":\"3406\",\"index_price_cents\":\"3405\",\"is_long\":true,\"luld_clear\":true,\"notional_cents\":\"1000000\",\"receipt_id\":1,\"rule_201_checked\":true,\"slippage_bps",
+      "status": "SUCCESS"
+    },
+    {
+      "step": "trigger_rule201_luld_drop",
+      "contract": "CDIRQTFRG643O7L4N64X2N24QCZCV3RGCQXLYJ7Q7GOYCCEYYWHSXF2H",
+      "function": "update_oracle",
+      "tx_hash": "4fed4fe36d5d2a4d62b41163c47e44697a888472ae3fb66e96b059dbd5b21b94",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/4fed4fe36d5d2a4d62b41163c47e44697a888472ae3fb66e96b059dbd5b21b94",
+      "output": "{\"asset_class\":\"NseEquity\",\"best_ask_cents\":\"3131\",\"best_bid_cents\":\"3121\",\"initial_margin_bps\":\"5000\",\"luld_halted\":true,\"maint_margin_bps\":\"2500\",\"mark_price_cents\":\"3126\",\"market_hours\":true,\"prior",
+      "status": "SUCCESS"
+    },
+    {
+      "step": "clear_luld_keep_rule201",
+      "contract": "CDIRQTFRG643O7L4N64X2N24QCZCV3RGCQXLYJ7Q7GOYCCEYYWHSXF2H",
+      "function": "clear_luld_halt",
+      "tx_hash": "12bcae4b0ee414c150edf53d1bd6fd9fa2234df2dc5deac24bca31286bf71a87",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/12bcae4b0ee414c150edf53d1bd6fd9fa2234df2dc5deac24bca31286bf71a87",
+      "output": "{\"asset_class\":\"NseEquity\",\"best_ask_cents\":\"3131\",\"best_bid_cents\":\"3121\",\"initial_margin_bps\":\"5000\",\"luld_halted\":false,\"maint_margin_bps\":\"2500\",\"mark_price_cents\":\"3126\",\"market_hours\":true,\"prio",
+      "status": "SUCCESS"
+    },
+    {
+      "step": "verify_rule201_rejection_sim",
+      "contract": "CDIRQTFRG643O7L4N64X2N24QCZCV3RGCQXLYJ7Q7GOYCCEYYWHSXF2H",
+      "function": "open_position(short <= bid)",
+      "tx_hash": null,
+      "status": "REJECTED_AS_EXPECTED (WasmVm UnreachableCodeReached)"
+    }
+  ],
+  "reserves_proof": "{\"customer_liabilities_cents\":\"4985000\",\"fee_treasury_cents\":\"10000\",\"insurance_fund_cents\":\"5000\",\"p2p_tx_count\":1,\"solvent\":true,\"total_reserve_cents\":\"5000000\"}",
+  "rule201_bear_raid_rejected_onchain": true,
+  "audit_chain_status": "SECURE",
+  "audit_chain_records": 20
+}

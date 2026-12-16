@@ -1,0 +1,16 @@
+target/
+**/*.rs.bk
+*.wasm
+!artifacts/*.wasm
+.env
+.env.*
+!.env.example
+node_modules/
+apps/web/build/
+apps/web/.svelte-kit/
+__pycache__/
+*.pyc
+*.db
+.DS_Store
+*:Zone.Identifier
+deployments/testnet-secrets.json

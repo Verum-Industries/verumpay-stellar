@@ -1,0 +1,12 @@
+[package]
+name = "verum_ledger"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Open-source SHA-256 hash-chained audit ledger for VerumPay Stellar & SEC Rule 605/606 receipts"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+hex = { workspace = true }
