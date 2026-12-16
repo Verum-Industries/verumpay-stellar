@@ -138,6 +138,14 @@
                   },
                   {
                     "key": {
+                      "symbol": "liquidated"
+                    },
+                    "val": {
+                      "bool": false
+                    }
+                  },
+                  {
+                    "key": {
                       "symbol": "pledged"
                     },
                     "val": {
@@ -197,6 +205,18 @@
                       },
                       "val": {
                         "u64": "0"
+                      }
+                    },
+                    {
+                      "key": {
+                        "vec": [
+                          {
+                            "symbol": "TotalEwrCreditCents"
+                          }
+                        ]
+                      },
+                      "val": {
+                        "i128": "0"
                       }
                     },
                     {

@@ -111,12 +111,15 @@ def main() -> None:
         ("agro_settle_ewr", ARTIFACTS_DIR / "agro_settle_ewr.wasm"),
         ("sec_perp_engine", ARTIFACTS_DIR / "sec_perp_engine.wasm"),
     ]:
+        import hashlib
+        salt_hex = hashlib.sha256(f"verumpay-{name}-v2".encode()).hexdigest()
         _, out, err = run_stellar([
             "contract", "deploy",
             "--wasm", str(wasm_file),
             "--source-account", secrets["admin"],
             "--network", "testnet",
-            "--alias", name,
+            "--salt", salt_hex,
+            "--alias", f"{name}_v2",
         ])
         cid = extract_contract_id(out, err)
         txh = extract_tx_hash(out, err)
@@ -158,6 +161,12 @@ def main() -> None:
     invoke("vkes_vault_15c3_3", "admin", "settle_margin", [
         "--user", accounts["trader"], "--unlock_cents", "1485000", "--fee_cents", "10000", "--insurance_cents", "5000"
     ], "settle_margin_15c3_3", {"unlock_kes": 14850.0, "fee_kes": 100.0, "insurance_kes": 50.0})
+    invoke("vkes_vault_15c3_3", "farmer", "redeem_vkes", [
+        "--user", accounts["farmer"], "--amount_cents", "50000"
+    ], "redeem_vkes_500", {"kes": 500.0})
+    invoke("vkes_vault_15c3_3", "admin", "withdraw_treasury", [
+        "--amount_cents", "10000"
+    ], "withdraw_fee_treasury_100", {"fee_kes": 100.0})
     res_out = invoke("vkes_vault_15c3_3", "admin", "verify_reserves", [], "verify_reserves_15c3_3", {})
 
     # 5. Live Testnet Execution Flow B: agro_settle_ewr (Weighbridge Split + 65% LTV eWR)
@@ -175,8 +184,9 @@ def main() -> None:
     invoke("agro_settle_ewr", "farmer", "pledge_ewr_credit", [
         "--ewr_id", "7001", "--requested_cents", "6500000", "--floor_hedged=false"
     ], "pledge_ewr_65pct_ltv", {"credit_kes": 65000.0, "ltv_pct": 65.0})
+    invoke("agro_settle_ewr", "admin", "get_stats", [], "agro_stats", {})
 
-    # 6. Live Testnet Execution Flow C: sec_perp_engine (Tier-1 SCOM-PERP + TEA-PERP + Rule 201 & LULD)
+    # 6. Live Testnet Execution Flow C: sec_perp_engine (Tier-1 SCOM-PERP + TEA-PERP + Funding + MWCB + Rule 201 & LULD)
     invoke("sec_perp_engine", "admin", "initialize", ["--admin", accounts["admin"]], "init_perp_engine", {})
     invoke("sec_perp_engine", "admin", "register_market", [
         "--symbol", "SCOM-PERP", "--asset_class", "NseEquity",
@@ -190,6 +200,12 @@ def main() -> None:
         "--trader", accounts["trader"], "--symbol", "SCOM-PERP", "--is_long",
         "--notional_cents", "1000000", "--limit_price_cents", str(scom_cents + 5), "--collateral_cents", "500000"
     ], "open_scom_reg_t_2x", {"notional_kes": 10000.0, "collateral_kes": 5000.0})
+    invoke("sec_perp_engine", "admin", "settle_funding", [
+        "--symbol", "SCOM-PERP", "--perp_twap_cents", str(int(round(scom_cents * 1.005)))
+    ], "settle_funding_clamped", {"clamp_bps": 10})
+    invoke("sec_perp_engine", "admin", "apply_funding", ["--pos_id", "1"], "apply_funding_pos1", {"pos_id": 1})
+    invoke("sec_perp_engine", "admin", "set_mwcb", ["--level", "1"], "mwcb_level_1_test", {"level": 1})
+    invoke("sec_perp_engine", "admin", "set_mwcb", ["--level", "0"], "mwcb_level_0_clear", {"level": 0})
 
     # Trigger -8.2% drop -> activates LULD & Rule 201 on-chain
     drop_cents = int(round(scom_cents * 0.918))

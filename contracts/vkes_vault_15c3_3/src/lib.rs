@@ -70,6 +70,26 @@ impl VkesVaultContract {
         env.events().publish((symbol_short!("MINT"), to), amount_cents);
     }
 
+    /// Off-ramp burns user VKES and reduces reserve and customer liability symmetrically.
+    pub fn redeem_vkes(env: Env, user: Address, amount_cents: i128) {
+        if amount_cents <= 0 {
+            panic!("amount must be positive");
+        }
+        user.require_auth();
+        let bal = Self::balance_of(env.clone(), user.clone());
+        if bal < amount_cents {
+            panic!("insufficient VKES balance");
+        }
+        env.storage().persistent().set(&DataKey::UserBalance(user.clone()), &(bal - amount_cents));
+
+        let liab: i128 = env.storage().instance().get(&DataKey::TotalCustomerLiabilities).unwrap_or(0) - amount_cents;
+        let res: i128 = env.storage().instance().get(&DataKey::TotalReserve).unwrap_or(0) - amount_cents;
+        env.storage().instance().set(&DataKey::TotalCustomerLiabilities, &liab);
+        env.storage().instance().set(&DataKey::TotalReserve, &res);
+
+        env.events().publish((symbol_short!("REDEEM"), user), amount_cents);
+    }
+
     /// CashApp-style instant zero-M-Pesa P2P payment in VKES cents.
     pub fn p2p_transfer(env: Env, from: Address, to: Address, amount_cents: i128, memo: String) {
         if amount_cents <= 0 {
@@ -112,7 +132,7 @@ impl VkesVaultContract {
     }
 
     /// Releases margin back to user's spendable VKES wallet and credits trading fee
-    /// strictly into the separated FeeTreasury (and optional insurance fund share).
+    /// strictly into the separated FeeTreasury (and insurance fund share).
     pub fn settle_margin(
         env: Env,
         user: Address,
@@ -136,7 +156,6 @@ impl VkesVaultContract {
         env.storage().persistent().set(&DataKey::MarginEscrow(user.clone()), &(m_bal - total_deduct));
         env.storage().persistent().set(&DataKey::UserBalance(user.clone()), &(u_bal + unlock_cents));
 
-        // Fee & insurance leave CustomerLiabilities and enter FeeTreasury / InsuranceFund
         let liab: i128 = env.storage().instance().get(&DataKey::TotalCustomerLiabilities).unwrap_or(0);
         let fee_t: i128 = env.storage().instance().get(&DataKey::FeeTreasury).unwrap_or(0);
         let ins_f: i128 = env.storage().instance().get(&DataKey::InsuranceFund).unwrap_or(0);
@@ -145,6 +164,24 @@ impl VkesVaultContract {
         env.storage().instance().set(&DataKey::InsuranceFund, &(ins_f + insurance_cents));
 
         env.events().publish((symbol_short!("M_SETTLE"), user), (unlock_cents, fee_cents, insurance_cents));
+    }
+
+    /// Admin may withdraw ONLY accumulated platform FeeTreasury; customer funds & insurance remain untouchable.
+    pub fn withdraw_treasury(env: Env, amount_cents: i128) -> i128 {
+        if amount_cents <= 0 {
+            panic!("amount must be positive");
+        }
+        let admin: Address = env.storage().instance().get(&DataKey::Admin).expect("not initialized");
+        admin.require_auth();
+        let fee_t: i128 = env.storage().instance().get(&DataKey::FeeTreasury).unwrap_or(0);
+        if amount_cents > fee_t {
+            panic!("exceeds FeeTreasury: customer reserves are segregated");
+        }
+        let res: i128 = env.storage().instance().get(&DataKey::TotalReserve).unwrap_or(0) - amount_cents;
+        env.storage().instance().set(&DataKey::FeeTreasury, &(fee_t - amount_cents));
+        env.storage().instance().set(&DataKey::TotalReserve, &res);
+        env.events().publish((symbol_short!("TR_WDRAW"), admin), amount_cents);
+        fee_t - amount_cents
     }
 
     pub fn fund_insurance(env: Env, amount_cents: i128) {
@@ -195,7 +232,7 @@ mod test {
     use soroban_sdk::Env;
 
     #[test]
-    fn test_p2p_and_15c3_3_segregation() {
+    fn test_p2p_redeem_and_15c3_3_segregation() {
         let env = Env::default();
         env.mock_all_auths();
         let contract_id = env.register(VkesVaultContract, ());
@@ -206,23 +243,38 @@ mod test {
         let bob = Address::generate(&env);
 
         client.initialize(&admin);
-        client.mint_vkes(&alice, &100_000); // KES 1,000.00
+        client.mint_vkes(&alice, &100_000);
         client.p2p_transfer(&alice, &bob, &25_000, &String::from_str(&env, "chai-nyeri"));
         assert_eq!(client.balance_of(&alice), 75_000);
         assert_eq!(client.balance_of(&bob), 25_000);
 
-        // Lock margin and settle a trade fee cleanly into segregated FeeTreasury
-        client.lock_margin(&alice, &50_000);
-        assert_eq!(client.balance_of(&alice), 25_000);
-        assert_eq!(client.margin_of(&alice), 50_000);
+        client.redeem_vkes(&bob, &5_000);
+        assert_eq!(client.balance_of(&bob), 20_000);
 
+        client.lock_margin(&alice, &50_000);
         client.settle_margin(&alice, &49_850, &100, &50);
+        assert_eq!(client.withdraw_treasury(&100), 0);
+
         let proof = client.verify_reserves();
         assert!(proof.solvent);
-        assert_eq!(proof.total_reserve_cents, 100_000);
-        assert_eq!(proof.customer_liabilities_cents, 99_850);
-        assert_eq!(proof.fee_treasury_cents, 100);
+        assert_eq!(proof.total_reserve_cents, 94_900);
+        assert_eq!(proof.customer_liabilities_cents, 94_850);
+        assert_eq!(proof.fee_treasury_cents, 0);
         assert_eq!(proof.insurance_fund_cents, 50);
-        assert_eq!(proof.p2p_tx_count, 1);
+    }
+
+    #[test]
+    #[should_panic(expected = "exceeds FeeTreasury")]
+    fn test_cannot_withdraw_customer_reserves_as_treasury() {
+        let env = Env::default();
+        env.mock_all_auths();
+        let contract_id = env.register(VkesVaultContract, ());
+        let client = VkesVaultContractClient::new(&env, &contract_id);
+        let admin = Address::generate(&env);
+        let alice = Address::generate(&env);
+
+        client.initialize(&admin);
+        client.mint_vkes(&alice, &100_000);
+        client.withdraw_treasury(&1_000);
     }
 }

@@ -2,12 +2,14 @@
 //! VerumPay (vPay) NSE & Commodity Perpetual Engine with SEC-Style Market Guardrails
 //!
 //! Enforces deterministic market-structure protections calibrated on 19 years of NSE telemetry:
-//!   - Tier-1 Liquidity & Disclosure Gate (blocks illiquid/stale single stocks like LIMT/KUKZ/EVRD)
+//!   - Tier-1 Liquidity & Disclosure Gate (blocks illiquid/stale single stocks)
 //!   - Reg T 2x Margin Cap (50% IM / 25% MM) for single-stock NSE perpetuals
 //!   - Hedged Commodity/FX Basket Tier (20% IM / 10% MM for MOMBASA-TEA-PERP, USDKES-PERP)
-//!   - Adapted SEC Rule 201 Alternative Uptick Rule (-8% drop activates short-above-best-bid lock)
-//!   - LULD (+/-7% volatility pause) & Off-Hours Stale-Oracle Impact Guard (+/-5% band)
-//!   - SEC Rule 605 / 606 immutable execution receipts per fill
+//!   - Clamped Funding Rate (+/-10 bps/window) anchoring perp TWAP to spot index
+//!   - Maintenance Margin Liquidation engine (25% MM Reg T, 10% MM Commodity)
+//!   - Adapted SEC Rule 201 Alternative Uptick Rule (-8% drop -> short-above-best-bid lock)
+//!   - LULD (+/-7% single-stock pause), MWCB (7%/13%/20% index halts), & Off-Hours Oracle Band (+/-5%)
+//!   - Per-account concentration cap + SEC Rule 605/606 immutable execution receipts
 
 use soroban_sdk::{contract, contractimpl, contracttype, symbol_short, Address, Env, String};
 
@@ -17,7 +19,9 @@ pub const COMMODITY_IM_BPS: i128 = 2000;  // 20% IM (5x max commodity/FX hedge)
 pub const LULD_BAND_BPS: i128 = 700;      // +/-7% volatility pause threshold
 pub const RULE_201_DROP_BPS: i128 = 800;  // -8% NSE-adapted SEC Rule 201 trigger
 pub const OFF_HOURS_BAND_BPS: i128 = 500; // +/-5% off-hours oracle guard
+pub const FUNDING_CLAMP_BPS: i128 = 10;   // +/-0.10% clamped 8h funding rate
 pub const TAKER_FEE_BPS: i128 = 15;       // 0.15% transparent taker fee (vs ~1.5% Ziidi)
+pub const MAX_TRADER_NOTIONAL_CENTS: i128 = 250_000_000; // KES 2.5M per-account market cap
 
 #[derive(Clone, Debug, PartialEq)]
 #[contracttype]
@@ -31,9 +35,11 @@ pub enum AssetClass {
 #[contracttype]
 pub enum DataKey {
     Admin,
+    MwcbLevel,
     Market(String),
     Position(u64),
     Receipt(u64),
+    TraderOpenNotional(Address, String),
     NextSeq,
 }
 
@@ -48,6 +54,7 @@ pub struct MarketState {
     pub best_ask_cents: i128,
     pub initial_margin_bps: i128,
     pub maint_margin_bps: i128,
+    pub last_funding_bps: i128,
     pub rule_201_active: bool,
     pub luld_halted: bool,
     pub market_hours: bool,
@@ -63,7 +70,9 @@ pub struct Position {
     pub notional_cents: i128,
     pub entry_price_cents: i128,
     pub collateral_cents: i128,
+    pub funding_paid_cents: i128,
     pub open: bool,
+    pub liquidated: bool,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -94,7 +103,20 @@ impl SecPerpEngineContract {
         }
         admin.require_auth();
         env.storage().instance().set(&DataKey::Admin, &admin);
+        env.storage().instance().set(&DataKey::MwcbLevel, &0_u32);
         env.storage().instance().set(&DataKey::NextSeq, &0_u64);
+    }
+
+    /// Sets Market-Wide Circuit Breaker level (0=normal, 1=-7%, 2=-13%, 3=-20% NASI halt).
+    pub fn set_mwcb(env: Env, level: u32) -> u32 {
+        let admin: Address = env.storage().instance().get(&DataKey::Admin).expect("not initialized");
+        admin.require_auth();
+        if level > 3 {
+            panic!("invalid mwcb level");
+        }
+        env.storage().instance().set(&DataKey::MwcbLevel, &level);
+        env.events().publish((symbol_short!("MWCB"), level), level);
+        level
     }
 
     pub fn register_market(
@@ -131,6 +153,7 @@ impl SecPerpEngineContract {
             best_ask_cents: init_price_cents + 1,
             initial_margin_bps,
             maint_margin_bps,
+            last_funding_bps: 0,
             rule_201_active: false,
             luld_halted: false,
             market_hours: true,
@@ -140,7 +163,6 @@ impl SecPerpEngineContract {
         st
     }
 
-    /// Updates oracle mark price with off-hours impact band, +/-7% LULD halt, and -8% Rule 201 trigger.
     pub fn update_oracle(
         env: Env,
         symbol: String,
@@ -162,7 +184,6 @@ impl SecPerpEngineContract {
             .get(&DataKey::Market(symbol.clone()))
             .expect("market not found");
 
-        // Off-hours stale-oracle protection: clamp mark movement within +/-5% of prior close
         let effective_price = if !market_hours {
             let max_off = (prior_close_cents * (10_000 + OFF_HOURS_BAND_BPS)) / 10_000;
             let min_off = (prior_close_cents * (10_000 - OFF_HOURS_BAND_BPS)) / 10_000;
@@ -221,7 +242,49 @@ impl SecPerpEngineContract {
         st
     }
 
-    /// Opens a perpetual position and emits an immutable SEC Rule 605/606 execution receipt.
+    /// Computes and clamps 8h funding rate (bps) anchoring perp TWAP to spot mark price.
+    pub fn settle_funding(env: Env, symbol: String, perp_twap_cents: i128) -> i128 {
+        let admin: Address = env.storage().instance().get(&DataKey::Admin).expect("not initialized");
+        admin.require_auth();
+        if perp_twap_cents <= 0 {
+            panic!("invalid twap");
+        }
+        let mut st: MarketState = env
+            .storage()
+            .persistent()
+            .get(&DataKey::Market(symbol.clone()))
+            .expect("market not found");
+        let raw_bps = ((perp_twap_cents - st.mark_price_cents) * 10_000) / st.mark_price_cents;
+        let clamped = if raw_bps > FUNDING_CLAMP_BPS {
+            FUNDING_CLAMP_BPS
+        } else if raw_bps < -FUNDING_CLAMP_BPS {
+            -FUNDING_CLAMP_BPS
+        } else {
+            raw_bps
+        };
+        st.last_funding_bps = clamped;
+        env.storage().persistent().set(&DataKey::Market(symbol.clone()), &st);
+        env.events().publish((symbol_short!("FUNDING"), symbol), clamped);
+        clamped
+    }
+
+    /// Applies current market funding rate to an open position's collateral.
+    pub fn apply_funding(env: Env, pos_id: u64) -> i128 {
+        let admin: Address = env.storage().instance().get(&DataKey::Admin).expect("not initialized");
+        admin.require_auth();
+        let mut pos: Position = env.storage().persistent().get(&DataKey::Position(pos_id)).expect("position not found");
+        if !pos.open {
+            panic!("position closed");
+        }
+        let st: MarketState = env.storage().persistent().get(&DataKey::Market(pos.symbol.clone())).expect("market not found");
+        let signed_bps = if pos.is_long { st.last_funding_bps } else { -st.last_funding_bps };
+        let payment = (pos.notional_cents * signed_bps) / 10_000;
+        pos.collateral_cents -= payment;
+        pos.funding_paid_cents += payment;
+        env.storage().persistent().set(&DataKey::Position(pos_id), &pos);
+        payment
+    }
+
     pub fn open_position(
         env: Env,
         trader: Address,
@@ -242,17 +305,29 @@ impl SecPerpEngineContract {
             .get(&DataKey::Market(symbol.clone()))
             .expect("market not found");
 
+        let mwcb: u32 = env.storage().instance().get(&DataKey::MwcbLevel).unwrap_or(0);
+        if st.asset_class == AssetClass::NseEquity && mwcb > 0 {
+            panic!("MWCB market-wide circuit breaker active");
+        }
         if st.luld_halted {
             panic!("LULD circuit breaker active: trading halted");
         }
 
-        // Reg T / calibrated Initial Margin check
+        // Per-account concentration cap
+        let open_notional: i128 = env
+            .storage()
+            .persistent()
+            .get(&DataKey::TraderOpenNotional(trader.clone(), symbol.clone()))
+            .unwrap_or(0);
+        if open_notional + notional_cents > MAX_TRADER_NOTIONAL_CENTS {
+            panic!("exceeds per-account concentration cap");
+        }
+
         let req_im = (notional_cents * st.initial_margin_bps) / 10_000;
         if collateral_cents < req_im {
             panic!("insufficient collateral: below Reg T / market IM floor");
         }
 
-        // SEC Rule 201 Alternative Uptick Rule: when active, short sales must be strictly > best_bid
         if !is_long && st.rule_201_active && limit_price_cents <= st.best_bid_cents {
             panic!("SEC Rule 201 active: short order must be strictly above best bid");
         }
@@ -277,7 +352,9 @@ impl SecPerpEngineContract {
             notional_cents,
             entry_price_cents: fill_price_cents,
             collateral_cents,
+            funding_paid_cents: 0,
             open: true,
+            liquidated: false,
         };
         let receipt = Rule605Receipt {
             receipt_id: seq,
@@ -296,6 +373,10 @@ impl SecPerpEngineContract {
 
         env.storage().persistent().set(&DataKey::Position(seq), &pos);
         env.storage().persistent().set(&DataKey::Receipt(seq), &receipt);
+        env.storage().persistent().set(
+            &DataKey::TraderOpenNotional(trader.clone(), symbol),
+            &(open_notional + notional_cents),
+        );
         env.events().publish((symbol_short!("R605_FILL"), seq, trader), (fill_price_cents, fee_cents, slippage_bps));
         receipt
     }
@@ -324,12 +405,69 @@ impl SecPerpEngineContract {
         let pnl_cents = (pos.notional_cents * price_delta) / pos.entry_price_cents;
         pos.open = false;
         env.storage().persistent().set(&DataKey::Position(pos_id), &pos);
+
+        let open_notional: i128 = env
+            .storage()
+            .persistent()
+            .get(&DataKey::TraderOpenNotional(pos.trader.clone(), pos.symbol.clone()))
+            .unwrap_or(0);
+        let rem = if open_notional > pos.notional_cents { open_notional - pos.notional_cents } else { 0 };
+        env.storage().persistent().set(&DataKey::TraderOpenNotional(pos.trader.clone(), pos.symbol), &rem);
+
         env.events().publish((symbol_short!("POS_CLOSE"), pos_id, pos.trader), pnl_cents);
         pnl_cents
     }
 
+    /// Liquidates an open position when equity (collateral + unrealized PnL) falls to or below Maintenance Margin.
+    pub fn liquidate_position(env: Env, pos_id: u64) -> i128 {
+        let admin: Address = env.storage().instance().get(&DataKey::Admin).expect("not initialized");
+        admin.require_auth();
+        let mut pos: Position = env
+            .storage()
+            .persistent()
+            .get(&DataKey::Position(pos_id))
+            .expect("position not found");
+        if !pos.open {
+            panic!("position already closed");
+        }
+        let st: MarketState = env
+            .storage()
+            .persistent()
+            .get(&DataKey::Market(pos.symbol.clone()))
+            .expect("market not found");
+
+        let price_delta = if pos.is_long {
+            st.mark_price_cents - pos.entry_price_cents
+        } else {
+            pos.entry_price_cents - st.mark_price_cents
+        };
+        let pnl_cents = (pos.notional_cents * price_delta) / pos.entry_price_cents;
+        let equity = pos.collateral_cents + pnl_cents;
+        let maint_req = (pos.notional_cents * st.maint_margin_bps) / 10_000;
+        if equity > maint_req {
+            panic!("position healthy above maintenance margin");
+        }
+
+        pos.open = false;
+        pos.liquidated = true;
+        env.storage().persistent().set(&DataKey::Position(pos_id), &pos);
+        let open_notional: i128 = env
+            .storage()
+            .persistent()
+            .get(&DataKey::TraderOpenNotional(pos.trader.clone(), pos.symbol.clone()))
+            .unwrap_or(0);
+        let rem = if open_notional > pos.notional_cents { open_notional - pos.notional_cents } else { 0 };
+        env.storage().persistent().set(&DataKey::TraderOpenNotional(pos.trader.clone(), pos.symbol), &rem);
+        env.events().publish((symbol_short!("POS_LIQ"), pos_id, pos.trader), equity);
+        equity
+    }
+
     pub fn get_market(env: Env, symbol: String) -> MarketState {
         env.storage().persistent().get(&DataKey::Market(symbol)).expect("market not found")
+    }
+
+    pub fn get_position(env: Env, pos_id: u64) -> Position {
+        env.storage().persistent().get(&DataKey::Position(pos_id)).expect("position not found")
     }
 
     pub fn get_receipt(env: Env, receipt_id: u64) -> Rule605Receipt {
@@ -344,7 +482,7 @@ mod test {
     use soroban_sdk::Env;
 
     #[test]
-    fn test_reg_t_rule_201_luld_and_rule_605() {
+    fn test_reg_t_rule_201_luld_funding_and_rule_605() {
         let env = Env::default();
         env.mock_all_auths();
         let cid = env.register(SecPerpEngineContract, ());
@@ -357,21 +495,63 @@ mod test {
         let scom = String::from_str(&env, "SCOM-PERP");
         client.register_market(&scom, &AssetClass::NseEquity, &3405, &5000, &2500, &true);
 
-        // Open Reg T 2x long: KES 10,000 notional with KES 5,000 collateral -> passes + Rule 605 receipt
         let rcpt = client.open_position(&trader, &scom, &true, &1_000_000, &3406, &500_000);
-        assert_eq!(rcpt.fee_cents, 1_500); // 15 bps = KES 15.00
+        assert_eq!(rcpt.fee_cents, 1_500);
         assert!(rcpt.rule_201_checked);
 
-        // Trigger -8.2% drop -> activates BOTH LULD (+/-7%) and SEC Rule 201 (-8%)
+        // Funding clamped to +10 bps when perp TWAP trades 1% rich
+        let fund_bps = client.settle_funding(&scom, &3440);
+        assert_eq!(fund_bps, 10);
+        assert_eq!(client.apply_funding(&rcpt.receipt_id), 1_000);
+
+        // Trigger -8.2% drop -> activates LULD + Rule 201
         let st = client.update_oracle(&scom, &3125, &3405, &3120, &3130, &true);
         assert!(st.luld_halted);
         assert!(st.rule_201_active);
 
-        // Clear LULD cooling pause while keeping Rule 201 uptick lock active
         client.clear_luld_halt(&scom, &false);
-        // Short strictly above best_bid (3120) -> succeeds!
         let short_rcpt = client.open_position(&trader, &scom, &false, &500_000, &3125, &250_000);
         assert_eq!(short_rcpt.fill_price_cents, 3125);
+    }
+
+    #[test]
+    fn test_maintenance_margin_liquidation() {
+        let env = Env::default();
+        env.mock_all_auths();
+        let cid = env.register(SecPerpEngineContract, ());
+        let client = SecPerpEngineContractClient::new(&env, &cid);
+
+        let admin = Address::generate(&env);
+        let trader = Address::generate(&env);
+        client.initialize(&admin);
+        let eqty = String::from_str(&env, "EQTY-PERP");
+        client.register_market(&eqty, &AssetClass::NseEquity, &8000, &5000, &2500, &true);
+        // Open KES 10k notional w/ KES 5k collateral (50% IM; 25% MM = KES 2.5k)
+        let rcpt = client.open_position(&trader, &eqty, &true, &1_000_000, &8001, &500_000);
+        // Price drops -30% across sessions -> equity drops to ~KES 2k < KES 2.5k MM
+        client.update_oracle(&eqty, &7500, &8000, &7495, &7505, &true);
+        client.clear_luld_halt(&eqty, &true);
+        client.update_oracle(&eqty, &5600, &6000, &5595, &5605, &true);
+        let eq_left = client.liquidate_position(&rcpt.receipt_id);
+        assert!(eq_left <= 250_000);
+        let pos = client.get_position(&rcpt.receipt_id);
+        assert!(pos.liquidated && !pos.open);
+    }
+
+    #[test]
+    #[should_panic(expected = "MWCB market-wide circuit breaker active")]
+    fn test_mwcb_halts_all_nse_equities() {
+        let env = Env::default();
+        env.mock_all_auths();
+        let cid = env.register(SecPerpEngineContract, ());
+        let client = SecPerpEngineContractClient::new(&env, &cid);
+        let admin = Address::generate(&env);
+        let trader = Address::generate(&env);
+        client.initialize(&admin);
+        let scom = String::from_str(&env, "SCOM-PERP");
+        client.register_market(&scom, &AssetClass::NseEquity, &3405, &5000, &2500, &true);
+        client.set_mwcb(&1);
+        client.open_position(&trader, &scom, &true, &100_000, &3406, &50_000);
     }
 
     #[test]
@@ -383,14 +563,7 @@ mod test {
         let client = SecPerpEngineContractClient::new(&env, &cid);
         let admin = Address::generate(&env);
         client.initialize(&admin);
-        client.register_market(
-            &String::from_str(&env, "LIMT-PERP"),
-            &AssetClass::NseEquity,
-            &53800,
-            &5000,
-            &2500,
-            &false,
-        );
+        client.register_market(&String::from_str(&env, "LIMT-PERP"), &AssetClass::NseEquity, &53800, &5000, &2500, &false);
     }
 
     #[test]
@@ -405,7 +578,6 @@ mod test {
         client.initialize(&admin);
         let eqty = String::from_str(&env, "EQTY-PERP");
         client.register_market(&eqty, &AssetClass::NseEquity, &8000, &5000, &2500, &true);
-        // 5% collateral (20x KP-style) must panic under Reg T 50% floor
         client.open_position(&trader, &eqty, &true, &1_000_000, &8001, &50_000);
     }
 
@@ -423,7 +595,6 @@ mod test {
         client.register_market(&kcb, &AssetClass::NseEquity, &7875, &5000, &2500, &true);
         client.update_oracle(&kcb, &7200, &7875, &7190, &7210, &true);
         client.clear_luld_halt(&kcb, &false);
-        // Short at 7190 (<= best_bid 7190) must panic!
         client.open_position(&trader, &kcb, &false, &500_000, &7190, &250_000);
     }
 }

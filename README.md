@@ -5,7 +5,9 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Network: Stellar Testnet](https://img.shields.io/badge/Stellar-Testnet%20Live-blue.svg)](https://stellar.expert/explorer/testnet)
 
-VerumPay (`vPay`) replaces legacy mobile-money broker wrappers (Daraja / M-Pesa STK & omnibus custody) with non-custodial Stellar settlement, deterministic SEC-grade market-structure guardrails (`Reg T 2x`, `-8%` SEC Rule 201, `±7%` LULD pauses, Rule 15c3-3 reserve segregation, Rule 605/606 execution receipts), and atomic smallholder weighbridge clearing.
+VerumPay (`vPay`) replaces legacy mobile-money broker wrappers (Daraja / M-Pesa STK & omnibus custody) with non-custodial Stellar settlement, deterministic SEC-grade market-structure guardrails (`Reg T 2x`, `-8%` SEC Rule 201, `±7%` LULD pauses, `7%/13%/20%` MWCB halts, clamped `±10 bps` funding rates, Rule 15c3-3 reserve segregation, Rule 605/606 execution receipts), and atomic smallholder weighbridge clearing.
+
+> **Current focus**: Complete core protocol, Soroban smart contracts, SQLite-backed Oracle/Compliance API, and SHA-256 audit ledger. Frontend UI will be designed once the protocol layer is locked.
 
 ---
 
@@ -15,17 +17,17 @@ All three Soroban contracts are compiled to optimized WASM (`artifacts/`), deplo
 
 | Contract | Purpose | Testnet Contract ID | Deploy TX |
 |---|---|---|---|
-| `vkes_vault_15c3_3` | CashApp-style `VKES` P2P + SEC Rule 15c3-3 reserve segregation & Proof of Reserves | [`CBLPTNMR73S3BGEHN3DZ67CP6AMRFX4EATYGPVDIUJIFTHDPIO4UIKOX`](https://stellar.expert/explorer/testnet/contract/CBLPTNMR73S3BGEHN3DZ67CP6AMRFX4EATYGPVDIUJIFTHDPIO4UIKOX) | [`a125a415...6468`](https://stellar.expert/explorer/testnet/tx/a125a415ce20a6fbfaff206bfcf13197065183adda301eb7715e92639a916468) |
-| `agro_settle_ewr` | Atomic weighbridge splits (levy, co-op, transport -> farmer net) + `65%`/`75%` LTV eWR credit | [`CCWWOOREW3LROO5YOZOFH66FWWAQHGEOCIMMZDVE6AYO3C66GL4QFL4B`](https://stellar.expert/explorer/testnet/contract/CCWWOOREW3LROO5YOZOFH66FWWAQHGEOCIMMZDVE6AYO3C66GL4QFL4B) | [`ada917a6...5603`](https://stellar.expert/explorer/testnet/tx/ada917a6455c7d5d0a0c3ba6834a69d1bb983ce8ce149ee89068b5ea82a05603) |
-| `sec_perp_engine` | Tier-1 NSE & commodity perps (`SCOM-PERP`, `MOMBASA-TEA-PERP`), Rule 201, LULD, Rule 605 | [`CDIRQTFRG643O7L4N64X2N24QCZCV3RGCQXLYJ7Q7GOYCCEYYWHSXF2H`](https://stellar.expert/explorer/testnet/contract/CDIRQTFRG643O7L4N64X2N24QCZCV3RGCQXLYJ7Q7GOYCCEYYWHSXF2H) | [`12120ae2...6492`](https://stellar.expert/explorer/testnet/tx/12120ae2f88eceecf04a669705fb91a54e273928a27159377f92239f34996492) |
+| `vkes_vault_15c3_3` | CashApp-style `VKES` P2P, off-ramp `redeem_vkes`, treasury isolation, & Rule 15c3-3 Proof of Reserves | [`CAN6PFXR5FG5OT3WE4XKARJDYGDUOUSNOAPU5CQW4BLLKDPZSCIEERLQ`](https://stellar.expert/explorer/testnet/contract/CAN6PFXR5FG5OT3WE4XKARJDYGDUOUSNOAPU5CQW4BLLKDPZSCIEERLQ) | [`9289f1dc...6497`](https://stellar.expert/explorer/testnet/tx/9289f1dcadfe3c112ea5c9dddc732b00c2638076420934481fad50c3abe96497) |
+| `agro_settle_ewr` | Atomic weighbridge splits + `65%`/`75%` LTV eWR credit + `85%` LTV liquidation | [`CDI2JMU4T346SLEEADY2MYLGV2PKH2ZJET43X7MNGPIYLELO3WEMJLOM`](https://stellar.expert/explorer/testnet/contract/CDI2JMU4T346SLEEADY2MYLGV2PKH2ZJET43X7MNGPIYLELO3WEMJLOM) | [`4524f2e7...2eb4`](https://stellar.expert/explorer/testnet/tx/4524f2e712880a7cf53ed49b996d5117b66d9081a06c8618151dc378aedb2eb4) |
+| `sec_perp_engine` | Tier-1 NSE & commodity perps, clamped funding, MM liquidation, MWCB, Rule 201, LULD, Rule 605 | [`CD62XRTCOY3RNUKGWI2UGNGXWHODS22QD36NNKWB26BG2V2DCVSICVNC`](https://stellar.expert/explorer/testnet/contract/CD62XRTCOY3RNUKGWI2UGNGXWHODS22QD36NNKWB26BG2V2DCVSICVNC) | [`0e91a1b5...4c9d`](https://stellar.expert/explorer/testnet/tx/0e91a1b5fe0676104aa644b148841bf0c5e7fa1af2adc0d424003c0656494c9d) |
 
 ### Highlighted Verified Testnet Transactions
-- **P2P `VKES` Transfer (`KES 2,500`, `0` fee)**: [`ebf6bc9ad037fb94586e505b106fe3c2075225eba15cab2a04e7051bf95e9684`](https://stellar.expert/explorer/testnet/tx/ebf6bc9ad037fb94586e505b106fe3c2075225eba15cab2a04e7051bf95e9684)
-- **Rule 15c3-3 Margin Lock & Fee Segregation (`KES 15,000` -> `14,850` + `100` fee + `50` insurance, `solvent: true`)**: [`3f9b35368f6a492e32644fa7e0bd6314281fe4bcacdd7b018352f01a65319679`](https://stellar.expert/explorer/testnet/tx/3f9b35368f6a492e32644fa7e0bd6314281fe4bcacdd7b018352f01a65319679)
-- **AgroSettle Atomic Weighbridge Split (`500 kg` Tea Green Leaf, `KES 100,000` gross -> `KES 93,500` net farmer)**: [`409f0f1758383d7020a8821769555d904ec268503924894fe7149c0c12859fb5`](https://stellar.expert/explorer/testnet/tx/409f0f1758383d7020a8821769555d904ec268503924894fe7149c0c12859fb5)
-- **eWR Collateral Credit (`65%` LTV, `KES 65,000` on Coffee Grade AA)**: [`5fa58a975130ef4353f951f7b187c711cef2cd037edcc8432a0b55d2b3a82500`](https://stellar.expert/explorer/testnet/tx/5fa58a975130ef4353f951f7b187c711cef2cd037edcc8432a0b55d2b3a82500)
-- **`SCOM-PERP` Reg T `2x` Fill + SEC Rule 605 Receipt (`15 bps` = `KES 15.00` vs `KES 150.00` on Ziidi)**: [`50d1714d9543e1fb1b2bb31fe7902686dc3b8622ae29a4a5fa11726db113c396`](https://stellar.expert/explorer/testnet/tx/50d1714d9543e1fb1b2bb31fe7902686dc3b8622ae29a4a5fa11726db113c396)
-- **SEC Rule 201 (`-8%`) + LULD (`±7%`) Trigger on `SCOM-PERP` (`-8.2%` drop)**: [`4fed4fe36d5d2a4d62b41163c47e44697a888472ae3fb66e96b059dbd5b21b94`](https://stellar.expert/explorer/testnet/tx/4fed4fe36d5d2a4d62b41163c47e44697a888472ae3fb66e96b059dbd5b21b94) (bear-raid short at/below best bid verified trapped/rejected on-chain)
+- **P2P `VKES` Transfer (`KES 2,500`, `0` fee)**: [`4ca280c2399734dd4243ce4268fd7f73bfbefa7d6dd114e8e0c14e102a3196a7`](https://stellar.expert/explorer/testnet/tx/4ca280c2399734dd4243ce4268fd7f73bfbefa7d6dd114e8e0c14e102a3196a7)
+- **Rule 15c3-3 Margin Lock, Fee Segregation, Off-Ramp Redeem & Treasury Isolation (`solvent: true`)**: [`c58d450b6297aa58ed6099a6be834e729172793b8ffd895a5cbf8ed3ba1d5037`](https://stellar.expert/explorer/testnet/tx/c58d450b6297aa58ed6099a6be834e729172793b8ffd895a5cbf8ed3ba1d5037), [`65f13ee0146ace71bccb359d6a8a14c724cdaff165268106f1ff2d03c7cf5817`](https://stellar.expert/explorer/testnet/tx/65f13ee0146ace71bccb359d6a8a14c724cdaff165268106f1ff2d03c7cf5817), [`0103f1acac7a667435e3db3d1228ec98201e0eafc32c8d43453bdf4c33a0b28b`](https://stellar.expert/explorer/testnet/tx/0103f1acac7a667435e3db3d1228ec98201e0eafc32c8d43453bdf4c33a0b28b)
+- **AgroSettle Atomic Weighbridge Split (`500 kg` Tea Green Leaf, `KES 100,000` gross -> `KES 93,500` net farmer)**: [`188d41c9925b583eb1e7194fb034b3aa89b8ab3ae3e8d3b20c6010ff0c6a9881`](https://stellar.expert/explorer/testnet/tx/188d41c9925b583eb1e7194fb034b3aa89b8ab3ae3e8d3b20c6010ff0c6a9881)
+- **eWR Collateral Credit (`65%` LTV, `KES 65,000` on Coffee Grade AA)**: [`c41f18da8f6370af50f8bfb54529df3de809ca147bc533f3db95681ad63f279d`](https://stellar.expert/explorer/testnet/tx/c41f18da8f6370af50f8bfb54529df3de809ca147bc533f3db95681ad63f279d)
+- **`SCOM-PERP` Reg T `2x` Fill + Clamped `+10 bps` Funding + MWCB Toggle**: [`69b5ea1e5bc93467525a24617ab00b0693be66b789f0a0a996d260a44ee31129`](https://stellar.expert/explorer/testnet/tx/69b5ea1e5bc93467525a24617ab00b0693be66b789f0a0a996d260a44ee31129), [`0205c6b02344517c9d7f1e40ab4767d8941572e04463911ba6ade8bcbd2b44db`](https://stellar.expert/explorer/testnet/tx/0205c6b02344517c9d7f1e40ab4767d8941572e04463911ba6ade8bcbd2b44db), [`1d1dd3e953b29693c68d5fbd907e08c65e28932612df49535ca0236a487cd48c`](https://stellar.expert/explorer/testnet/tx/1d1dd3e953b29693c68d5fbd907e08c65e28932612df49535ca0236a487cd48c)
+- **SEC Rule 201 (`-8%`) + LULD (`±7%`) Trigger on `SCOM-PERP` (`-8.2%` drop)**: [`ec3f5f57a5c84f1dd8503ca69bbb42eb9c2c1e4db7c7308f61dd46aa5311e1bc`](https://stellar.expert/explorer/testnet/tx/ec3f5f57a5c84f1dd8503ca69bbb42eb9c2c1e4db7c7308f61dd46aa5311e1bc) (bear-raid short at/below best bid verified rejected on-chain)
 
 Full deployment JSON and SHA-256 hash-chained receipts live in [`deployments/testnet.json`](deployments/testnet.json) and [`deployments/audit_chain.json`](deployments/audit_chain.json).
 
@@ -36,13 +38,13 @@ Full deployment JSON and SHA-256 hash-chained receipts live in [`deployments/tes
 ```text
 repos/verumpay-stellar/
 ├── contracts/
-│   ├── vkes_vault_15c3_3/     # Soroban VKES wallet, CashApp P2P & Rule 15c3-3 vault
-│   ├── agro_settle_ewr/       # Soroban weighbridge split & 65%/75% LTV eWR tokens
-│   └── sec_perp_engine/       # Soroban Tier-1 NSE & commodity perps + SEC guardrails
+│   ├── vkes_vault_15c3_3/     # Soroban VKES wallet, P2P, redeem, treasury isolation, Rule 15c3-3 vault
+│   ├── agro_settle_ewr/       # Soroban weighbridge split, 65%/75% LTV eWR tokens & 85% LTV liquidation
+│   └── sec_perp_engine/       # Soroban Tier-1 NSE & commodity perps, funding, MM liq, MWCB, Rule 201/605
 ├── crates/
 │   └── verum_ledger/          # SHA-256 hash-chained AuditRecord verifier
-├── oracle_api/                # FastAPI oracle & SEC execution API (port 8090)
-├── apps/web/                  # SvelteKit CashApp + Robinhood-style vPay terminal
+├── oracle_api/                # FastAPI + SQLite core engine & SEC guardrails API (port 8090)
+├── tests/                     # End-to-end API, persistence, and compliance integration suite
 ├── data/oracle_snapshot.json  # Reproducible NSE Tier-1 + KNBS market feed snapshot
 ├── artifacts/                 # Compiled & optimized Soroban .wasm binaries
 └── scripts/                   # Stellar Testnet deploy & end-to-end verification
@@ -58,17 +60,15 @@ cargo test --workspace
 stellar contract build
 ```
 
-### 2. Start Oracle & Ledger API
+### 2. Run Python Backend & Guardrail E2E Tests
 ```bash
 pip install -r requirements.txt
-uvicorn oracle_api.main:app --host 0.0.0.0 --port 8090
+python tests/test_verumpay_e2e.py
 ```
 
-### 3. Start VerumPay (`vPay`) Web Terminal
+### 3. Start Core Oracle, Settlement & Guardrails API
 ```bash
-cd apps/web
-npm install
-npm run dev   # http://localhost:5174 (proxies /api -> :8090)
+uvicorn oracle_api.main:app --host 0.0.0.0 --port 8090
 ```
 
 ### 4. Re-Run Live Testnet Verification (Optional)

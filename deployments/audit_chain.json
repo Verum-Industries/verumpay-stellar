@@ -1,120 +1,120 @@
 [
   {
     "sequence_number": 1,
-    "id": "ae04b3b9-d556-455b-b976-a264a418e193",
+    "id": "83635966-e83c-42f6-8bcb-31e2907dc3c5",
     "entity_type": "CONTRACT_DEPLOY",
-    "entity_id": "CBLPTNMR73S3BGEHN3DZ67CP6AMRFX4EATYGPVDIUJIFTHDPIO4UIKOX",
+    "entity_id": "CAN6PFXR5FG5OT3WE4XKARJDYGDUOUSNOAPU5CQW4BLLKDPZSCIEERLQ",
     "action": "DEPLOY_VKES_VAULT_15C3_3",
-    "stellar_tx_hash": "a125a415ce20a6fbfaff206bfcf13197065183adda301eb7715e92639a916468",
+    "stellar_tx_hash": "9289f1dcadfe3c112ea5c9dddc732b00c2638076420934481fad50c3abe96497",
     "payload": {
-      "contract_id": "CBLPTNMR73S3BGEHN3DZ67CP6AMRFX4EATYGPVDIUJIFTHDPIO4UIKOX"
+      "contract_id": "CAN6PFXR5FG5OT3WE4XKARJDYGDUOUSNOAPU5CQW4BLLKDPZSCIEERLQ"
     },
-    "payload_hash": "dba8afa035edbf1f715483d83609dffbd9329824944c7163d31249243e260d04",
+    "payload_hash": "cb8fd090ce41987004dba44484fa85f2c552a236af14debae0501956cb7729e2",
     "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
-    "record_hash": "3a64ad7e2a3c05a8522597dea413384bc648bb458bf894c1e839895d92710749",
-    "timestamp_millis": 1797450896887
+    "record_hash": "393c2be50ca58e0ad0831c4b71bf1c1d3559b26751b8c929c236e234ac6d1ab0",
+    "timestamp_millis": 1797453265681
   },
   {
     "sequence_number": 2,
-    "id": "fcca4696-0d86-4f05-81b6-1d9fb03b1cb6",
+    "id": "726502b6-ffee-48de-8d2f-0ff130ee8cc1",
     "entity_type": "CONTRACT_DEPLOY",
-    "entity_id": "CCWWOOREW3LROO5YOZOFH66FWWAQHGEOCIMMZDVE6AYO3C66GL4QFL4B",
+    "entity_id": "CDI2JMU4T346SLEEADY2MYLGV2PKH2ZJET43X7MNGPIYLELO3WEMJLOM",
     "action": "DEPLOY_AGRO_SETTLE_EWR",
-    "stellar_tx_hash": "ada917a6455c7d5d0a0c3ba6834a69d1bb983ce8ce149ee89068b5ea82a05603",
+    "stellar_tx_hash": "4524f2e712880a7cf53ed49b996d5117b66d9081a06c8618151dc378aedb2eb4",
     "payload": {
-      "contract_id": "CCWWOOREW3LROO5YOZOFH66FWWAQHGEOCIMMZDVE6AYO3C66GL4QFL4B"
+      "contract_id": "CDI2JMU4T346SLEEADY2MYLGV2PKH2ZJET43X7MNGPIYLELO3WEMJLOM"
     },
-    "payload_hash": "e889ebb90daf729c9b4e9f8e539fec5f4495dd15b07496470245165d9e34e35c",
-    "previous_hash": "3a64ad7e2a3c05a8522597dea413384bc648bb458bf894c1e839895d92710749",
-    "record_hash": "18b19dcb828ffbb71838fddcf7391fbff35096553de0b8e4a5eb169988acf2b9",
-    "timestamp_millis": 1797450905319
+    "payload_hash": "ca7f987baf9abc2557492c74b10b452ecc30f723c060ab9c7b7d6d37a2144623",
+    "previous_hash": "393c2be50ca58e0ad0831c4b71bf1c1d3559b26751b8c929c236e234ac6d1ab0",
+    "record_hash": "81e7692e79dee7edbae2301d72131ed66d83772ae58e74199b97688e2f825ce3",
+    "timestamp_millis": 1797453271283
   },
   {
     "sequence_number": 3,
-    "id": "290099b3-10cf-4cd6-a628-0799e2a8a45d",
+    "id": "910b0e53-33fc-40f2-b662-ec65f6ea2247",
     "entity_type": "CONTRACT_DEPLOY",
-    "entity_id": "CDIRQTFRG643O7L4N64X2N24QCZCV3RGCQXLYJ7Q7GOYCCEYYWHSXF2H",
+    "entity_id": "CD62XRTCOY3RNUKGWI2UGNGXWHODS22QD36NNKWB26BG2V2DCVSICVNC",
     "action": "DEPLOY_SEC_PERP_ENGINE",
-    "stellar_tx_hash": "12120ae2f88eceecf04a669705fb91a54e273928a27159377f92239f34996492",
+    "stellar_tx_hash": "0e91a1b5fe0676104aa644b148841bf0c5e7fa1af2adc0d424003c0656494c9d",
     "payload": {
-      "contract_id": "CDIRQTFRG643O7L4N64X2N24QCZCV3RGCQXLYJ7Q7GOYCCEYYWHSXF2H"
+      "contract_id": "CD62XRTCOY3RNUKGWI2UGNGXWHODS22QD36NNKWB26BG2V2DCVSICVNC"
     },
-    "payload_hash": "c84110388800890c521135b1089379476505fadf4279aeb9c01a6da37ec30bca",
-    "previous_hash": "18b19dcb828ffbb71838fddcf7391fbff35096553de0b8e4a5eb169988acf2b9",
-    "record_hash": "2b870e43dd273934570b8786145ba32da38906135d2b01444a7e09928f64435e",
-    "timestamp_millis": 1797450916289
+    "payload_hash": "773693fddd1458ba188cdd43dd86ab5dcf96d95975f481fb572fea1a2c98e7f9",
+    "previous_hash": "81e7692e79dee7edbae2301d72131ed66d83772ae58e74199b97688e2f825ce3",
+    "record_hash": "1a67ca34c910885bc79cc72e4c1d4d86bc7e30879e2b9a54a02b6052d51343a5",
+    "timestamp_millis": 1797453276937
   },
   {
     "sequence_number": 4,
-    "id": "988a40f5-6761-448c-af9d-5836cbc38d5f",
+    "id": "a6bb4b91-1133-497e-bcf5-d9708b80478c",
     "entity_type": "VKES_VAULT_15C3_3",
-    "entity_id": "CBLPTNMR73S3BGEHN3DZ67CP6AMRFX4EATYGPVDIUJIFTHDPIO4UIKOX",
+    "entity_id": "CAN6PFXR5FG5OT3WE4XKARJDYGDUOUSNOAPU5CQW4BLLKDPZSCIEERLQ",
     "action": "INIT_VAULT",
-    "stellar_tx_hash": "df994de09b63ad48e28bfae81cfef7621d53f5af46e12eb51c73d5a3cc1212fa",
+    "stellar_tx_hash": "4b7c3656541917665b95eba803e2d2bbbd5cdd9260e43e39533b12536306e4b7",
     "payload": {
       "output": ""
     },
     "payload_hash": "f28a27b01532278ae73c5c57ecb30575986096fbd7a1beb66ce85d568e0a2d2c",
-    "previous_hash": "2b870e43dd273934570b8786145ba32da38906135d2b01444a7e09928f64435e",
-    "record_hash": "c62d5d6aaad5881e719e383828a0f00cd67d62c79569f7e9316a036f46447243",
-    "timestamp_millis": 1797450921960
+    "previous_hash": "1a67ca34c910885bc79cc72e4c1d4d86bc7e30879e2b9a54a02b6052d51343a5",
+    "record_hash": "70d616fce4c1887a277c7b18916bffd63b2007c0c4cb15cd63644734f78c5c8f",
+    "timestamp_millis": 1797453279985
   },
   {
     "sequence_number": 5,
-    "id": "dc6655e3-fdf7-4f56-abbb-a80a598572dd",
+    "id": "949d6cf6-c97f-4573-a130-560be1a267ec",
     "entity_type": "VKES_VAULT_15C3_3",
-    "entity_id": "CBLPTNMR73S3BGEHN3DZ67CP6AMRFX4EATYGPVDIUJIFTHDPIO4UIKOX",
+    "entity_id": "CAN6PFXR5FG5OT3WE4XKARJDYGDUOUSNOAPU5CQW4BLLKDPZSCIEERLQ",
     "action": "MINT_VKES_50K",
-    "stellar_tx_hash": "34693e888b5f6cfdd1a92438cd972b1388bc5af83fb9df32790118617862efd6",
+    "stellar_tx_hash": "9189a863133f0656e0fddb061888fd9ca29ea3c7d1b112e1e86f0079899c8961",
     "payload": {
       "kes": 50000.0,
       "output": ""
     },
     "payload_hash": "e58fb726556a62bcbfefab5e358d5214faa3cef1b8077cf458b676cb5f666faa",
-    "previous_hash": "c62d5d6aaad5881e719e383828a0f00cd67d62c79569f7e9316a036f46447243",
-    "record_hash": "e7ba84c947b70f5d45f5e22d82d151d53fda2480c1c20c164c7b6239cf62ee9a",
-    "timestamp_millis": 1797450925040
+    "previous_hash": "70d616fce4c1887a277c7b18916bffd63b2007c0c4cb15cd63644734f78c5c8f",
+    "record_hash": "71cb9b71df4394038bf022920d201b0e136b93f8712f72237297da097453ef61",
+    "timestamp_millis": 1797453285598
   },
   {
     "sequence_number": 6,
-    "id": "bf399c86-b35d-42bc-9b3c-7f7a68bce220",
+    "id": "03b896a1-1a96-4afa-937e-7351ef5bfe28",
     "entity_type": "VKES_VAULT_15C3_3",
-    "entity_id": "CBLPTNMR73S3BGEHN3DZ67CP6AMRFX4EATYGPVDIUJIFTHDPIO4UIKOX",
+    "entity_id": "CAN6PFXR5FG5OT3WE4XKARJDYGDUOUSNOAPU5CQW4BLLKDPZSCIEERLQ",
     "action": "P2P_TRANSFER_2500",
-    "stellar_tx_hash": "ebf6bc9ad037fb94586e505b106fe3c2075225eba15cab2a04e7051bf95e9684",
+    "stellar_tx_hash": "4ca280c2399734dd4243ce4268fd7f73bfbefa7d6dd114e8e0c14e102a3196a7",
     "payload": {
       "kes": 2500.0,
       "memo": "chama-agro-p2p",
       "output": ""
     },
     "payload_hash": "475b31b579de7c208c2f08b1d958c36e003d37294817c4e473b81f483d2a36b7",
-    "previous_hash": "e7ba84c947b70f5d45f5e22d82d151d53fda2480c1c20c164c7b6239cf62ee9a",
-    "record_hash": "b81880a726416422e00e59b1ea0823856c0c2db31da999ea9ebda69838dbc872",
-    "timestamp_millis": 1797450930733
+    "previous_hash": "71cb9b71df4394038bf022920d201b0e136b93f8712f72237297da097453ef61",
+    "record_hash": "f690dd28729b59e995df7ee5c22438306fd178e51db40dc97e4e8a0adc50f92d",
+    "timestamp_millis": 1797453291187
   },
   {
     "sequence_number": 7,
-    "id": "495b4f4d-4289-4965-9a32-98ed8dde8592",
+    "id": "1dabb6f9-81a7-4759-a3cd-b44279c9415e",
     "entity_type": "VKES_VAULT_15C3_3",
-    "entity_id": "CBLPTNMR73S3BGEHN3DZ67CP6AMRFX4EATYGPVDIUJIFTHDPIO4UIKOX",
+    "entity_id": "CAN6PFXR5FG5OT3WE4XKARJDYGDUOUSNOAPU5CQW4BLLKDPZSCIEERLQ",
     "action": "LOCK_MARGIN_15K",
-    "stellar_tx_hash": "a848e927c2c019d15135dfd8315305c87762371e2e44b8577f8e74ee526ebf46",
+    "stellar_tx_hash": "1d3834f39f30aaf7e28cb19aa84c526a03589783abee4edd63d2f9f1e7c1e12d",
     "payload": {
       "kes": 15000.0,
       "output": ""
     },
     "payload_hash": "16c14238f9be0d4653981db2b5c65f985c2b7a502f41ce16c3408871cb9229bb",
-    "previous_hash": "b81880a726416422e00e59b1ea0823856c0c2db31da999ea9ebda69838dbc872",
-    "record_hash": "d751b72e5c29eda9b44574fb282787b0f1193c09e28958a92235fae2d64b3b75",
-    "timestamp_millis": 1797450936334
+    "previous_hash": "f690dd28729b59e995df7ee5c22438306fd178e51db40dc97e4e8a0adc50f92d",
+    "record_hash": "6a61011fd2e6483dde1be751d4d5b916de1dc6f6e954668821ffa466ef382255",
+    "timestamp_millis": 1797453296846
   },
   {
     "sequence_number": 8,
-    "id": "e05c0621-dce6-4601-a9fa-e9fc30ddaee3",
+    "id": "855e4f14-c878-4698-846a-06b9ced1581f",
     "entity_type": "VKES_VAULT_15C3_3",
-    "entity_id": "CBLPTNMR73S3BGEHN3DZ67CP6AMRFX4EATYGPVDIUJIFTHDPIO4UIKOX",
+    "entity_id": "CAN6PFXR5FG5OT3WE4XKARJDYGDUOUSNOAPU5CQW4BLLKDPZSCIEERLQ",
     "action": "SETTLE_MARGIN_15C3_3",
-    "stellar_tx_hash": "3f9b35368f6a492e32644fa7e0bd6314281fe4bcacdd7b018352f01a65319679",
+    "stellar_tx_hash": "c58d450b6297aa58ed6099a6be834e729172793b8ffd895a5cbf8ed3ba1d5037",
     "payload": {
       "unlock_kes": 14850.0,
       "fee_kes": 100.0,
@@ -122,204 +122,315 @@
       "output": ""
     },
     "payload_hash": "eeaa44e29cd9c8162162d0b7fe432fa7a788a3cbee3917c6240f089a766b61f7",
-    "previous_hash": "d751b72e5c29eda9b44574fb282787b0f1193c09e28958a92235fae2d64b3b75",
-    "record_hash": "758ccc16682bb35e1d79160af1f66c49b8956578408496283a4725353aba3d09",
-    "timestamp_millis": 1797450941958
+    "previous_hash": "6a61011fd2e6483dde1be751d4d5b916de1dc6f6e954668821ffa466ef382255",
+    "record_hash": "51128136cf13cb0b9d25a2d168b4cbf96a707bd88d1bf16e72c8eb1d21fe8288",
+    "timestamp_millis": 1797453299932
   },
   {
     "sequence_number": 9,
-    "id": "187860df-ee89-451c-bf8c-eed2d27dd27e",
+    "id": "e1831239-cede-429e-bd71-611ce197f72c",
     "entity_type": "VKES_VAULT_15C3_3",
-    "entity_id": "CBLPTNMR73S3BGEHN3DZ67CP6AMRFX4EATYGPVDIUJIFTHDPIO4UIKOX",
-    "action": "VERIFY_RESERVES_15C3_3",
-    "stellar_tx_hash": null,
+    "entity_id": "CAN6PFXR5FG5OT3WE4XKARJDYGDUOUSNOAPU5CQW4BLLKDPZSCIEERLQ",
+    "action": "REDEEM_VKES_500",
+    "stellar_tx_hash": "65f13ee0146ace71bccb359d6a8a14c724cdaff165268106f1ff2d03c7cf5817",
     "payload": {
-      "output": "{\"customer_liabilities_cents\":\"4985000\",\"fee_treasury_cents\":\"10000\",\"insurance_fund_cents\":\"5000\",\"p2p_tx_count\":1,\"solvent\":true,\"total_reserve_cents\":\"500000"
+      "kes": 500.0,
+      "output": ""
     },
-    "payload_hash": "7cb8932ccf1187b4c8641bda38b74828bb2c29fca68c6cc6d4b89a1a885f63c8",
-    "previous_hash": "758ccc16682bb35e1d79160af1f66c49b8956578408496283a4725353aba3d09",
-    "record_hash": "64b9eaa3254f4efaa96aa0530352ae94b0dccfff28be18cd1495af63d8c978d5",
-    "timestamp_millis": 1797450942239
+    "payload_hash": "405d1538afdb83c3182bdc87d03d95155ab937c874cdf816edd73fa1207c282d",
+    "previous_hash": "51128136cf13cb0b9d25a2d168b4cbf96a707bd88d1bf16e72c8eb1d21fe8288",
+    "record_hash": "7339e81509dd2631d679de7edd7c99334e06ecccbeb2ba1194b2ec7c7479a94a",
+    "timestamp_millis": 1797453305571
   },
   {
     "sequence_number": 10,
-    "id": "c060d870-ad49-466e-b5d7-53dca3eb8592",
+    "id": "e4ec6cc3-d37e-4e58-bb00-c0208e209df9",
+    "entity_type": "VKES_VAULT_15C3_3",
+    "entity_id": "CAN6PFXR5FG5OT3WE4XKARJDYGDUOUSNOAPU5CQW4BLLKDPZSCIEERLQ",
+    "action": "WITHDRAW_FEE_TREASURY_100",
+    "stellar_tx_hash": "0103f1acac7a667435e3db3d1228ec98201e0eafc32c8d43453bdf4c33a0b28b",
+    "payload": {
+      "fee_kes": 100.0,
+      "output": "\"0\""
+    },
+    "payload_hash": "95098400988c932c4aa63ccf86ed2bbab44d3e24cee40584fbc8ca317451cbeb",
+    "previous_hash": "7339e81509dd2631d679de7edd7c99334e06ecccbeb2ba1194b2ec7c7479a94a",
+    "record_hash": "86beb9fe6f5f3852e56a8d7c77e8318cbfa73dd871070a166d01cf46243cf192",
+    "timestamp_millis": 1797453311185
+  },
+  {
+    "sequence_number": 11,
+    "id": "d9f7465e-a4a8-4c8f-a1e6-283f37117737",
+    "entity_type": "VKES_VAULT_15C3_3",
+    "entity_id": "CAN6PFXR5FG5OT3WE4XKARJDYGDUOUSNOAPU5CQW4BLLKDPZSCIEERLQ",
+    "action": "VERIFY_RESERVES_15C3_3",
+    "stellar_tx_hash": null,
+    "payload": {
+      "output": "{\"customer_liabilities_cents\":\"4935000\",\"fee_treasury_cents\":\"0\",\"insurance_fund_cents\":\"5000\",\"p2p_tx_count\":1,\"solvent\":true,\"total_reserve_cents\":\"4940000\"}"
+    },
+    "payload_hash": "c8ab57f6b6f77b6942f3f054cdc9f31c1dfb4ddc96d4a0ca0718c9c083fdfcba",
+    "previous_hash": "86beb9fe6f5f3852e56a8d7c77e8318cbfa73dd871070a166d01cf46243cf192",
+    "record_hash": "593089293446117c14ba1a26da9594695a9a7420a5a65e1701938349e6df7671",
+    "timestamp_millis": 1797453311433
+  },
+  {
+    "sequence_number": 12,
+    "id": "feb7c981-3177-44ce-abeb-5b61725bc71c",
     "entity_type": "AGRO_SETTLE_EWR",
-    "entity_id": "CCWWOOREW3LROO5YOZOFH66FWWAQHGEOCIMMZDVE6AYO3C66GL4QFL4B",
+    "entity_id": "CDI2JMU4T346SLEEADY2MYLGV2PKH2ZJET43X7MNGPIYLELO3WEMJLOM",
     "action": "INIT_AGRO",
-    "stellar_tx_hash": "687355491d05e1c04f86e785561042c9fadb29bda1491ddb87319b49e7703555",
+    "stellar_tx_hash": "a1ec3e262f07ec97b8fc5b382433c1d634eb4e942c546ffb326ec05db1ffc5d3",
     "payload": {
       "output": ""
     },
     "payload_hash": "f28a27b01532278ae73c5c57ecb30575986096fbd7a1beb66ce85d568e0a2d2c",
-    "previous_hash": "64b9eaa3254f4efaa96aa0530352ae94b0dccfff28be18cd1495af63d8c978d5",
-    "record_hash": "ffb83f29351b86d605011d748d1bc4527fb0d8462591f958134a84d2c8fcab2f",
-    "timestamp_millis": 1797450945346
+    "previous_hash": "593089293446117c14ba1a26da9594695a9a7420a5a65e1701938349e6df7671",
+    "record_hash": "f3c359ad1c5294b40c5ff4d95ab58f961a871481173312a8e9866b1fd6303ddf",
+    "timestamp_millis": 1797453317018
   },
   {
-    "sequence_number": 11,
-    "id": "c98150ab-1358-4006-bbb2-83bc149642d1",
+    "sequence_number": 13,
+    "id": "008dff89-0350-4187-bf8d-5cfee97b1649",
     "entity_type": "AGRO_SETTLE_EWR",
-    "entity_id": "CCWWOOREW3LROO5YOZOFH66FWWAQHGEOCIMMZDVE6AYO3C66GL4QFL4B",
+    "entity_id": "CDI2JMU4T346SLEEADY2MYLGV2PKH2ZJET43X7MNGPIYLELO3WEMJLOM",
     "action": "REGISTER_NYERI_COOP",
-    "stellar_tx_hash": "a1618766106fabe76445da8fa8cec4403e968e20a24773062e189a6cdab9e3c5",
+    "stellar_tx_hash": "40514e3c922a4856472d2ee4e91f5944363c01bb16bae37ea5f721d7dddc3805",
     "payload": {
       "levy_bps": 200,
       "coop_fee_bps": 300,
       "output": ""
     },
     "payload_hash": "92a85fccb5d0c5a9bdbe87fb5b3a659a1d2e067d207c66f39214f0674270a110",
-    "previous_hash": "ffb83f29351b86d605011d748d1bc4527fb0d8462591f958134a84d2c8fcab2f",
-    "record_hash": "29d9700800e1aeb98b6757264811c446f16802898bb8e18085fcb89d68132c6b",
-    "timestamp_millis": 1797450950996
+    "previous_hash": "f3c359ad1c5294b40c5ff4d95ab58f961a871481173312a8e9866b1fd6303ddf",
+    "record_hash": "de1be7a759075edd4bc4f565b8a70423097c98dffe28f5bafc554976785a3921",
+    "timestamp_millis": 1797453320113
   },
   {
-    "sequence_number": 12,
-    "id": "8a319164-787a-4a4f-a4ce-c481226c9950",
+    "sequence_number": 14,
+    "id": "e94df6fe-b289-4a4b-b5de-1012e72ee4e4",
     "entity_type": "AGRO_SETTLE_EWR",
-    "entity_id": "CCWWOOREW3LROO5YOZOFH66FWWAQHGEOCIMMZDVE6AYO3C66GL4QFL4B",
+    "entity_id": "CDI2JMU4T346SLEEADY2MYLGV2PKH2ZJET43X7MNGPIYLELO3WEMJLOM",
     "action": "AGRO_ATOMIC_SPLIT_101",
-    "stellar_tx_hash": "409f0f1758383d7020a8821769555d904ec268503924894fe7149c0c12859fb5",
+    "stellar_tx_hash": "188d41c9925b583eb1e7194fb034b3aa89b8ab3ae3e8d3b20c6010ff0c6a9881",
     "payload": {
       "gross_kes": 100000.0,
       "farmer_net_kes": 93500.0,
       "output": "{\"commodity\":\"TEA-GREEN-LEAF\",\"coop\":\"GDC74L2ORK4EIY4UYSMZX5TFLCTXK3DXXA72SSVX5HSIAD6J3N5ZQ575\",\"coop_fee_cents\":\"300000\",\"delivery_id\":101,\"farmer\":\"GCM2TFHC7N"
     },
     "payload_hash": "185449ea17678b182215367149aef64a41a2f357a0e85017988e3863f9c3aa43",
-    "previous_hash": "29d9700800e1aeb98b6757264811c446f16802898bb8e18085fcb89d68132c6b",
-    "record_hash": "ef1bc24cc5ce6e3b7abbcd6048f93ac9198e765a8d1d8395788dad4f441c9602",
-    "timestamp_millis": 1797450956761
+    "previous_hash": "de1be7a759075edd4bc4f565b8a70423097c98dffe28f5bafc554976785a3921",
+    "record_hash": "688243c1ce0020c5ab619c4a61eeb31e9e5e3baa20755e27c8e0adecbdab482b",
+    "timestamp_millis": 1797453325690
   },
   {
-    "sequence_number": 13,
-    "id": "d91aa458-9d54-422d-954a-9c1a665f0cba",
+    "sequence_number": 15,
+    "id": "648bd8de-ee25-4f5d-aa17-56258ccc4718",
     "entity_type": "AGRO_SETTLE_EWR",
-    "entity_id": "CCWWOOREW3LROO5YOZOFH66FWWAQHGEOCIMMZDVE6AYO3C66GL4QFL4B",
+    "entity_id": "CDI2JMU4T346SLEEADY2MYLGV2PKH2ZJET43X7MNGPIYLELO3WEMJLOM",
     "action": "MINT_EWR_7001",
-    "stellar_tx_hash": "db69392167533b260fe03d54c38a90db9f0ac4076cd11b301ca2f26ad7634ec1",
+    "stellar_tx_hash": "421b39c8a74032575e78254fb1eb7706e8f97ee9ea829aa1ccae302c87374568",
     "payload": {
       "appraised_kes": 100000.0,
       "output": "{\"appraised_cents\":\"10000000\",\"commodity\":\"COFFEE-AA\",\"credit_drawn_cents\":\"0\",\"ewr_id\":7001,\"farmer\":\"GCM2TFHC7N5K5F7P57BEXYNPSOCST3JP725AXD6HY65H5U4CVBOJFSBQ\""
     },
     "payload_hash": "226f3eeeb46feb2a4785fe55badf9e08c5254b93db86421f1be98da1a8f3c4f2",
-    "previous_hash": "ef1bc24cc5ce6e3b7abbcd6048f93ac9198e765a8d1d8395788dad4f441c9602",
-    "record_hash": "4e43cf7b70151fb630e013ef489d63fd3facb6e6708e6e0be2a759a784109a7b",
-    "timestamp_millis": 1797450959938
+    "previous_hash": "688243c1ce0020c5ab619c4a61eeb31e9e5e3baa20755e27c8e0adecbdab482b",
+    "record_hash": "586085128e2f1a2773516b3c77821c23ef5c8221e89de5dd22f8b671995a2dfd",
+    "timestamp_millis": 1797453331317
   },
   {
-    "sequence_number": 14,
-    "id": "5f4e7428-2956-4f20-98da-de91c74ec0ec",
+    "sequence_number": 16,
+    "id": "91ecf558-4b81-4ff8-af04-38b838b1c14e",
     "entity_type": "AGRO_SETTLE_EWR",
-    "entity_id": "CCWWOOREW3LROO5YOZOFH66FWWAQHGEOCIMMZDVE6AYO3C66GL4QFL4B",
+    "entity_id": "CDI2JMU4T346SLEEADY2MYLGV2PKH2ZJET43X7MNGPIYLELO3WEMJLOM",
     "action": "PLEDGE_EWR_65PCT_LTV",
-    "stellar_tx_hash": "5fa58a975130ef4353f951f7b187c711cef2cd037edcc8432a0b55d2b3a82500",
+    "stellar_tx_hash": "c41f18da8f6370af50f8bfb54529df3de809ca147bc533f3db95681ad63f279d",
     "payload": {
       "credit_kes": 65000.0,
       "ltv_pct": 65.0,
       "output": "{\"appraised_cents\":\"10000000\",\"commodity\":\"COFFEE-AA\",\"credit_drawn_cents\":\"6500000\",\"ewr_id\":7001,\"farmer\":\"GCM2TFHC7N5K5F7P57BEXYNPSOCST3JP725AXD6HY65H5U4CVBO"
     },
     "payload_hash": "0383c54de5b37809979164043bc21c4e02bec6964c4ccd0ef8fb46dac666ffeb",
-    "previous_hash": "4e43cf7b70151fb630e013ef489d63fd3facb6e6708e6e0be2a759a784109a7b",
-    "record_hash": "fd8843ef749eefab4dc7c40e535c3a30e9f9a9dd60c46b55836746fa6b9b6865",
-    "timestamp_millis": 1797450965617
+    "previous_hash": "586085128e2f1a2773516b3c77821c23ef5c8221e89de5dd22f8b671995a2dfd",
+    "record_hash": "93637baa7b1b12a5ebe4c0420ea2d7b2ad6ce047221307e5afc8a0af6decf674",
+    "timestamp_millis": 1797453336952
   },
   {
-    "sequence_number": 15,
-    "id": "e0b5aad1-7d10-4ee3-9987-0269a2e954bc",
+    "sequence_number": 17,
+    "id": "7ed836ed-4889-45d0-929c-91dd9ce8bf7e",
+    "entity_type": "AGRO_SETTLE_EWR",
+    "entity_id": "CDI2JMU4T346SLEEADY2MYLGV2PKH2ZJET43X7MNGPIYLELO3WEMJLOM",
+    "action": "AGRO_STATS",
+    "stellar_tx_hash": null,
+    "payload": {
+      "output": "{\"delivery_count\":1,\"total_ewr_credit_cents\":\"6500000\",\"total_settled_cents\":\"10000000\"}"
+    },
+    "payload_hash": "bc6d97bd37f859bb363d1d7d9f8c996673d631c02fc9b4e5b79e8c0f56d2a973",
+    "previous_hash": "93637baa7b1b12a5ebe4c0420ea2d7b2ad6ce047221307e5afc8a0af6decf674",
+    "record_hash": "b7fa7c8f346230feeb30beaf96bf15523e09df32595c3ab90d8f242276a8e6a3",
+    "timestamp_millis": 1797453337226
+  },
+  {
+    "sequence_number": 18,
+    "id": "dde507a1-4ea4-4be0-baaf-35cf80827687",
     "entity_type": "SEC_PERP_ENGINE",
-    "entity_id": "CDIRQTFRG643O7L4N64X2N24QCZCV3RGCQXLYJ7Q7GOYCCEYYWHSXF2H",
+    "entity_id": "CD62XRTCOY3RNUKGWI2UGNGXWHODS22QD36NNKWB26BG2V2DCVSICVNC",
     "action": "INIT_PERP_ENGINE",
-    "stellar_tx_hash": "f109b7222bf7053cbd5a0c3b740392a66e58bf154a4843fccc9013b349a72ab2",
+    "stellar_tx_hash": "c7fc7af730e0950de68665592de9a9c75b5000ca5be642c3189dc42943d3691c",
     "payload": {
       "output": ""
     },
     "payload_hash": "f28a27b01532278ae73c5c57ecb30575986096fbd7a1beb66ce85d568e0a2d2c",
-    "previous_hash": "fd8843ef749eefab4dc7c40e535c3a30e9f9a9dd60c46b55836746fa6b9b6865",
-    "record_hash": "981f34ca0995a1b876dcc18c6cf041e086ca91e60bdedf747d76aa2bc6bfb44e",
-    "timestamp_millis": 1797450971234
+    "previous_hash": "b7fa7c8f346230feeb30beaf96bf15523e09df32595c3ab90d8f242276a8e6a3",
+    "record_hash": "d9a8cdf8c321b3bc9668f764aea5ed82343f18b38e88f555950652d786ec0f21",
+    "timestamp_millis": 1797453340325
   },
   {
-    "sequence_number": 16,
-    "id": "2a9106e5-e776-4e00-9c47-b1530c887921",
+    "sequence_number": 19,
+    "id": "b822b4ce-2d1d-4ff1-bf2c-fd92bfa9e79e",
     "entity_type": "SEC_PERP_ENGINE",
-    "entity_id": "CDIRQTFRG643O7L4N64X2N24QCZCV3RGCQXLYJ7Q7GOYCCEYYWHSXF2H",
+    "entity_id": "CD62XRTCOY3RNUKGWI2UGNGXWHODS22QD36NNKWB26BG2V2DCVSICVNC",
     "action": "REGISTER_SCOM_PERP",
-    "stellar_tx_hash": "da9fd579d07165fda30fc5bc81d26c4e9a00c5e688399c86484b38c2984b6960",
+    "stellar_tx_hash": "05fa101199ee8ea2505f3f4cf1d7fd72595f7f86a043b880300132c6e5349c54",
     "payload": {
       "price_cents": 3405,
       "reg_t_im_bps": 5000,
-      "output": "{\"asset_class\":\"NseEquity\",\"best_ask_cents\":\"3406\",\"best_bid_cents\":\"3404\",\"initial_margin_bps\":\"5000\",\"luld_halted\":false,\"maint_margin_bps\":\"2500\",\"mark_price"
+      "output": "{\"asset_class\":\"NseEquity\",\"best_ask_cents\":\"3406\",\"best_bid_cents\":\"3404\",\"initial_margin_bps\":\"5000\",\"last_funding_bps\":\"0\",\"luld_halted\":false,\"maint_margin_"
     },
-    "payload_hash": "a2e965949357ab9b73491ed170f8f933abcb75a127c7a9152e629f7484787cc7",
-    "previous_hash": "981f34ca0995a1b876dcc18c6cf041e086ca91e60bdedf747d76aa2bc6bfb44e",
-    "record_hash": "d015f12e7520f1504b5931103435555ce24f0d85247bc0597823f55c047f0be2",
-    "timestamp_millis": 1797450976837
+    "payload_hash": "a82b6856046ff462a3462b4746b18879093476bfb92453c575832ae34a9d5deb",
+    "previous_hash": "d9a8cdf8c321b3bc9668f764aea5ed82343f18b38e88f555950652d786ec0f21",
+    "record_hash": "4ed2a4655cef573f301c21ff944f1243b1cf72535e1138fcf68ff5f18886e6b2",
+    "timestamp_millis": 1797453345951
   },
   {
-    "sequence_number": 17,
-    "id": "f5cc1021-7a58-4229-8c70-60be5069c46e",
+    "sequence_number": 20,
+    "id": "d4dbe308-8846-4554-8449-03f44bca6a4a",
     "entity_type": "SEC_PERP_ENGINE",
-    "entity_id": "CDIRQTFRG643O7L4N64X2N24QCZCV3RGCQXLYJ7Q7GOYCCEYYWHSXF2H",
+    "entity_id": "CD62XRTCOY3RNUKGWI2UGNGXWHODS22QD36NNKWB26BG2V2DCVSICVNC",
     "action": "REGISTER_TEA_PERP",
-    "stellar_tx_hash": "b9fecdad01918813f69d01241fc47d83730bc320a0589103213a84f11bc3ae82",
+    "stellar_tx_hash": "e23f565721a4a1135c95101c3d9ad8ccf2f5f8cc29e8e03ef980a26622086e50",
     "payload": {
       "price_cents": 31240,
       "im_bps": 2000,
-      "output": "{\"asset_class\":\"CommodityBasket\",\"best_ask_cents\":\"31241\",\"best_bid_cents\":\"31239\",\"initial_margin_bps\":\"2000\",\"luld_halted\":false,\"maint_margin_bps\":\"1000\",\"ma"
+      "output": "{\"asset_class\":\"CommodityBasket\",\"best_ask_cents\":\"31241\",\"best_bid_cents\":\"31239\",\"initial_margin_bps\":\"2000\",\"last_funding_bps\":\"0\",\"luld_halted\":false,\"maint"
     },
-    "payload_hash": "7a55a2fbb8279ed23ece174e6b177b7f5311b0f8b914de18aa52cadba7a9568f",
-    "previous_hash": "d015f12e7520f1504b5931103435555ce24f0d85247bc0597823f55c047f0be2",
-    "record_hash": "762a7dd5f8f72a13ffd033038eddbc8847a301e8795d8882b74fd252bab2596f",
-    "timestamp_millis": 1797450979951
+    "payload_hash": "f5cd572b39000ddbd13c12ca2dee3dcc58b30ae444a2102221cbf21ba0cfbf11",
+    "previous_hash": "4ed2a4655cef573f301c21ff944f1243b1cf72535e1138fcf68ff5f18886e6b2",
+    "record_hash": "ad09a6faee74a3816f97223fdcbf881f4418be157311399f04b0f401735d2e64",
+    "timestamp_millis": 1797453351593
   },
   {
-    "sequence_number": 18,
-    "id": "309ab26d-a544-4fe5-9f15-35f0fa284e1e",
+    "sequence_number": 21,
+    "id": "83a22e5a-edf2-4135-92fb-0c7ecca14cf1",
     "entity_type": "SEC_PERP_ENGINE",
-    "entity_id": "CDIRQTFRG643O7L4N64X2N24QCZCV3RGCQXLYJ7Q7GOYCCEYYWHSXF2H",
+    "entity_id": "CD62XRTCOY3RNUKGWI2UGNGXWHODS22QD36NNKWB26BG2V2DCVSICVNC",
     "action": "OPEN_SCOM_REG_T_2X",
-    "stellar_tx_hash": "50d1714d9543e1fb1b2bb31fe7902686dc3b8622ae29a4a5fa11726db113c396",
+    "stellar_tx_hash": "69b5ea1e5bc93467525a24617ab00b0693be66b789f0a0a996d260a44ee31129",
     "payload": {
       "notional_kes": 10000.0,
       "collateral_kes": 5000.0,
       "output": "{\"fee_bps\":\"15\",\"fee_cents\":\"1500\",\"fill_price_cents\":\"3406\",\"index_price_cents\":\"3405\",\"is_long\":true,\"luld_clear\":true,\"notional_cents\":\"1000000\",\"receipt_id\""
     },
     "payload_hash": "cf664df589f40db2161096d9daa9a10424b00080c8a301fe54fdee9cbc64023c",
-    "previous_hash": "762a7dd5f8f72a13ffd033038eddbc8847a301e8795d8882b74fd252bab2596f",
-    "record_hash": "b8bb72e6f034213fa1a20593256b2928dc91ab648bc8b9ed8408efc62d02dbcc",
-    "timestamp_millis": 1797450985608
+    "previous_hash": "ad09a6faee74a3816f97223fdcbf881f4418be157311399f04b0f401735d2e64",
+    "record_hash": "746129c158da2ddf40efbbea783f9244ae54148f202500cbf9081bc36dafaf3d",
+    "timestamp_millis": 1797453354663
   },
   {
-    "sequence_number": 19,
-    "id": "b1f82fca-051b-40a7-9fd9-597323467257",
+    "sequence_number": 22,
+    "id": "85b8f5cd-58b7-4f7d-a7d1-f6730cee3e90",
     "entity_type": "SEC_PERP_ENGINE",
-    "entity_id": "CDIRQTFRG643O7L4N64X2N24QCZCV3RGCQXLYJ7Q7GOYCCEYYWHSXF2H",
+    "entity_id": "CD62XRTCOY3RNUKGWI2UGNGXWHODS22QD36NNKWB26BG2V2DCVSICVNC",
+    "action": "SETTLE_FUNDING_CLAMPED",
+    "stellar_tx_hash": "0205c6b02344517c9d7f1e40ab4767d8941572e04463911ba6ade8bcbd2b44db",
+    "payload": {
+      "clamp_bps": 10,
+      "output": "\"10\""
+    },
+    "payload_hash": "fb64784f7c4c8dd170630d6e3682fa133abff7561d674d549c791d22d3181a15",
+    "previous_hash": "746129c158da2ddf40efbbea783f9244ae54148f202500cbf9081bc36dafaf3d",
+    "record_hash": "5d4bfcda7c9fc4316657f52f35c901aa2b45e28331ff300a0c1ea1da48fb068d",
+    "timestamp_millis": 1797453360245
+  },
+  {
+    "sequence_number": 23,
+    "id": "12685557-7cff-4e5d-bc96-ad13bb279d91",
+    "entity_type": "SEC_PERP_ENGINE",
+    "entity_id": "CD62XRTCOY3RNUKGWI2UGNGXWHODS22QD36NNKWB26BG2V2DCVSICVNC",
+    "action": "APPLY_FUNDING_POS1",
+    "stellar_tx_hash": "1d1dd3e953b29693c68d5fbd907e08c65e28932612df49535ca0236a487cd48c",
+    "payload": {
+      "pos_id": 1,
+      "output": "\"1000\""
+    },
+    "payload_hash": "d95427bca2166db9e4bc7cda3253e790e049b49da60459621455178ecb04fe47",
+    "previous_hash": "5d4bfcda7c9fc4316657f52f35c901aa2b45e28331ff300a0c1ea1da48fb068d",
+    "record_hash": "0a7bd5d19478c362378489359dfca718301e0562b44db56c393d3540b8058145",
+    "timestamp_millis": 1797453365847
+  },
+  {
+    "sequence_number": 24,
+    "id": "84d6db50-b28b-421c-ba51-377a74c7eae7",
+    "entity_type": "SEC_PERP_ENGINE",
+    "entity_id": "CD62XRTCOY3RNUKGWI2UGNGXWHODS22QD36NNKWB26BG2V2DCVSICVNC",
+    "action": "MWCB_LEVEL_1_TEST",
+    "stellar_tx_hash": "7db155592f003d99dad9a826c30750575d52daee4453434905d8d23399a91d53",
+    "payload": {
+      "level": 1,
+      "output": "1"
+    },
+    "payload_hash": "0da1a4b8e1ce0de8ad85297c50b7b634f033095317bd40d4a19003bfd5772d0c",
+    "previous_hash": "0a7bd5d19478c362378489359dfca718301e0562b44db56c393d3540b8058145",
+    "record_hash": "b18bd96b62dda29a065e7c79559c872a7137bd0bfc9ce04951ef771677c11cf6",
+    "timestamp_millis": 1797453371411
+  },
+  {
+    "sequence_number": 25,
+    "id": "2864fb65-e836-4fa1-8df8-70010f08b29e",
+    "entity_type": "SEC_PERP_ENGINE",
+    "entity_id": "CD62XRTCOY3RNUKGWI2UGNGXWHODS22QD36NNKWB26BG2V2DCVSICVNC",
+    "action": "MWCB_LEVEL_0_CLEAR",
+    "stellar_tx_hash": "dbe3bb2798ee36e605afb38bab5d95f7c904920549b155b4feb7d39b5efdfe42",
+    "payload": {
+      "level": 0,
+      "output": "0"
+    },
+    "payload_hash": "4a2f494e41b58b3584a1aec74ff5f70f10765f2412ee33e244a4f4f02b5a08ae",
+    "previous_hash": "b18bd96b62dda29a065e7c79559c872a7137bd0bfc9ce04951ef771677c11cf6",
+    "record_hash": "b448d5d37084bf6d2efdfb01cebebdf829973e77b21e7aab3ec29e720cc935bb",
+    "timestamp_millis": 1797453374558
+  },
+  {
+    "sequence_number": 26,
+    "id": "9c4665ea-4123-4e45-a9ce-4e240d3793bf",
+    "entity_type": "SEC_PERP_ENGINE",
+    "entity_id": "CD62XRTCOY3RNUKGWI2UGNGXWHODS22QD36NNKWB26BG2V2DCVSICVNC",
     "action": "TRIGGER_RULE201_LULD_DROP",
-    "stellar_tx_hash": "4fed4fe36d5d2a4d62b41163c47e44697a888472ae3fb66e96b059dbd5b21b94",
+    "stellar_tx_hash": "ec3f5f57a5c84f1dd8503ca69bbb42eb9c2c1e4db7c7308f61dd46aa5311e1bc",
     "payload": {
       "drop_cents": 3126,
       "prior_cents": 3405,
-      "output": "{\"asset_class\":\"NseEquity\",\"best_ask_cents\":\"3131\",\"best_bid_cents\":\"3121\",\"initial_margin_bps\":\"5000\",\"luld_halted\":true,\"maint_margin_bps\":\"2500\",\"mark_price_"
+      "output": "{\"asset_class\":\"NseEquity\",\"best_ask_cents\":\"3131\",\"best_bid_cents\":\"3121\",\"initial_margin_bps\":\"5000\",\"last_funding_bps\":\"10\",\"luld_halted\":true,\"maint_margin_"
     },
-    "payload_hash": "9ea1eb4f07759b22d799349b522372b4f75d2422781bbad3f888b85fd6724cb7",
-    "previous_hash": "b8bb72e6f034213fa1a20593256b2928dc91ab648bc8b9ed8408efc62d02dbcc",
-    "record_hash": "f43c12c8de3032903c7c1e08fe209fb0d20f0c37af2f5e3e3d3d66c6b2859f5d",
-    "timestamp_millis": 1797450991218
+    "payload_hash": "ca1754f7702405e684a8a61d334051ea9996af2b96e57e9c7b6aa37e66d52397",
+    "previous_hash": "b448d5d37084bf6d2efdfb01cebebdf829973e77b21e7aab3ec29e720cc935bb",
+    "record_hash": "89aabdbda171ff4ca9bd03b8129878069c4a3464b2397aa3d71a9caea70f927d",
+    "timestamp_millis": 1797453380152
   },
   {
-    "sequence_number": 20,
-    "id": "d9da3312-5185-4fd9-9e83-dac54ff3fbcd",
+    "sequence_number": 27,
+    "id": "07b4c239-248c-4d58-9982-fbde86e2098b",
     "entity_type": "SEC_PERP_ENGINE",
-    "entity_id": "CDIRQTFRG643O7L4N64X2N24QCZCV3RGCQXLYJ7Q7GOYCCEYYWHSXF2H",
+    "entity_id": "CD62XRTCOY3RNUKGWI2UGNGXWHODS22QD36NNKWB26BG2V2DCVSICVNC",
     "action": "CLEAR_LULD_KEEP_RULE201",
-    "stellar_tx_hash": "12bcae4b0ee414c150edf53d1bd6fd9fa2234df2dc5deac24bca31286bf71a87",
+    "stellar_tx_hash": "25c5e393c5ea82f75bdc6595e70fcfc26f905db4d0cf706c486f10a7946a0b7e",
     "payload": {
       "rule_201_locked": true,
-      "output": "{\"asset_class\":\"NseEquity\",\"best_ask_cents\":\"3131\",\"best_bid_cents\":\"3121\",\"initial_margin_bps\":\"5000\",\"luld_halted\":false,\"maint_margin_bps\":\"2500\",\"mark_price"
+      "output": "{\"asset_class\":\"NseEquity\",\"best_ask_cents\":\"3131\",\"best_bid_cents\":\"3121\",\"initial_margin_bps\":\"5000\",\"last_funding_bps\":\"10\",\"luld_halted\":false,\"maint_margin"
     },
-    "payload_hash": "ff3008494969fe225f83457bcafd4e5ac95b51ef28e89bed20a79550dbcab8df",
-    "previous_hash": "f43c12c8de3032903c7c1e08fe209fb0d20f0c37af2f5e3e3d3d66c6b2859f5d",
-    "record_hash": "a35e4a53756e170bd6a6f6a1b8bcd48218343f76967ab0af194f37e3643f1e2c",
-    "timestamp_millis": 1797450996887
+    "payload_hash": "8ce4f19a5b248f51e4dc381f0a9cc9c735f4a08c361fa8ed6c8753b93e7cc718",
+    "previous_hash": "89aabdbda171ff4ca9bd03b8129878069c4a3464b2397aa3d71a9caea70f927d",
+    "record_hash": "f97969877539a4493bd533b92d0f999781ad0c03530e9c7fba19b7030841e86b",
+    "timestamp_millis": 1797453385802
   }
 ]

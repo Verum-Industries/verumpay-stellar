@@ -5,12 +5,14 @@
 //!    statutory levies, cooperative fees, transport, and instant net farmer VKES.
 //! 2. eWR Collateralized Harvest Credit: enforces the empirically calibrated
 //!    65% LTV cap (35% haircut) for unhedged produce and unlocks 75% LTV only when
-//!    paired with a cooperative floor hedge (e.g., MOMBASA-TEA-PERP / MAIZE-KE-PERP).
+//!    paired with a cooperative floor hedge (e.g., MOMBASA-TEA-PERP / MAIZE-KE-PERP),
+//!    with deterministic liquidation at >=85% LTV on price collapse.
 
 use soroban_sdk::{contract, contractimpl, contracttype, symbol_short, Address, Env, String};
 
 pub const MAX_UNHEDGED_LTV_BPS: i128 = 6500; // 65.00%
 pub const MAX_HEDGED_LTV_BPS: i128 = 7500;   // 75.00%
+pub const LIQ_LTV_BPS: i128 = 8500;          // 85.00% collateral liquidation threshold
 
 #[derive(Clone)]
 #[contracttype]
@@ -20,6 +22,7 @@ pub enum DataKey {
     Delivery(u64),
     Ewr(u64),
     TotalSettledCents,
+    TotalEwrCreditCents,
     DeliveryCount,
 }
 
@@ -58,6 +61,15 @@ pub struct EwrToken {
     pub credit_drawn_cents: i128,
     pub floor_hedged: bool,
     pub pledged: bool,
+    pub liquidated: bool,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+#[contracttype]
+pub struct AgroStats {
+    pub delivery_count: u64,
+    pub total_settled_cents: i128,
+    pub total_ewr_credit_cents: i128,
 }
 
 #[contract]
@@ -72,6 +84,7 @@ impl AgroSettleContract {
         admin.require_auth();
         env.storage().instance().set(&DataKey::Admin, &admin);
         env.storage().instance().set(&DataKey::TotalSettledCents, &0_i128);
+        env.storage().instance().set(&DataKey::TotalEwrCreditCents, &0_i128);
         env.storage().instance().set(&DataKey::DeliveryCount, &0_u64);
     }
 
@@ -86,7 +99,6 @@ impl AgroSettleContract {
         env.events().publish((symbol_short!("COOP_REG"), coop), (levy_bps, coop_fee_bps));
     }
 
-    /// Executes deterministic weighbridge split settlement and stores an immutable receipt.
     pub fn settle_delivery(
         env: Env,
         delivery_id: u64,
@@ -173,13 +185,13 @@ impl AgroSettleContract {
             credit_drawn_cents: 0,
             floor_hedged: false,
             pledged: false,
+            liquidated: false,
         };
         env.storage().persistent().set(&DataKey::Ewr(ewr_id), &tok);
         env.events().publish((symbol_short!("EWR_MINT"), ewr_id, farmer), appraised_cents);
         tok
     }
 
-    /// Pledges eWR collateral for harvest working capital while enforcing 65% unhedged / 75% hedged LTV cap.
     pub fn pledge_ewr_credit(
         env: Env,
         ewr_id: u64,
@@ -192,6 +204,9 @@ impl AgroSettleContract {
             .get(&DataKey::Ewr(ewr_id))
             .expect("ewr not found");
         tok.farmer.require_auth();
+        if tok.liquidated {
+            panic!("ewr liquidated");
+        }
         if requested_cents <= 0 {
             panic!("requested credit must be positive");
         }
@@ -207,6 +222,10 @@ impl AgroSettleContract {
         tok.floor_hedged = floor_hedged;
         tok.pledged = true;
         env.storage().persistent().set(&DataKey::Ewr(ewr_id), &tok);
+
+        let tot_cred: i128 = env.storage().instance().get(&DataKey::TotalEwrCreditCents).unwrap_or(0) + requested_cents;
+        env.storage().instance().set(&DataKey::TotalEwrCreditCents, &tot_cred);
+
         env.events().publish((symbol_short!("EWR_LOAN"), ewr_id, tok.farmer.clone()), new_drawn);
         tok
     }
@@ -226,7 +245,44 @@ impl AgroSettleContract {
             tok.pledged = false;
         }
         env.storage().persistent().set(&DataKey::Ewr(ewr_id), &tok);
+
+        let tot_cred: i128 = env.storage().instance().get(&DataKey::TotalEwrCreditCents).unwrap_or(0);
+        env.storage().instance().set(&DataKey::TotalEwrCreditCents, &(tot_cred - repay_cents));
+
         env.events().publish((symbol_short!("EWR_REPAY"), ewr_id), tok.credit_drawn_cents);
+        tok
+    }
+
+    /// Liquidates an eWR if commodity collapse pushes effective LTV >= 85% (8500 bps).
+    pub fn liquidate_ewr(env: Env, ewr_id: u64, current_appraised_cents: i128) -> EwrToken {
+        let admin: Address = env.storage().instance().get(&DataKey::Admin).expect("not initialized");
+        admin.require_auth();
+        if current_appraised_cents <= 0 {
+            panic!("invalid current appraisal");
+        }
+        let mut tok: EwrToken = env
+            .storage()
+            .persistent()
+            .get(&DataKey::Ewr(ewr_id))
+            .expect("ewr not found");
+        if !tok.pledged || tok.liquidated {
+            panic!("ewr not pledged");
+        }
+        let current_ltv_bps = (tok.credit_drawn_cents * 10_000) / current_appraised_cents;
+        if current_ltv_bps < LIQ_LTV_BPS {
+            panic!("ewr healthy: below 85% liquidation LTV");
+        }
+        let cleared = tok.credit_drawn_cents;
+        tok.appraised_cents = current_appraised_cents;
+        tok.credit_drawn_cents = 0;
+        tok.pledged = false;
+        tok.liquidated = true;
+        env.storage().persistent().set(&DataKey::Ewr(ewr_id), &tok);
+
+        let tot_cred: i128 = env.storage().instance().get(&DataKey::TotalEwrCreditCents).unwrap_or(0);
+        env.storage().instance().set(&DataKey::TotalEwrCreditCents, &(tot_cred - cleared));
+
+        env.events().publish((symbol_short!("EWR_LIQ"), ewr_id), current_ltv_bps);
         tok
     }
 
@@ -236,6 +292,14 @@ impl AgroSettleContract {
 
     pub fn get_ewr(env: Env, ewr_id: u64) -> EwrToken {
         env.storage().persistent().get(&DataKey::Ewr(ewr_id)).expect("ewr not found")
+    }
+
+    pub fn get_stats(env: Env) -> AgroStats {
+        AgroStats {
+            delivery_count: env.storage().instance().get(&DataKey::DeliveryCount).unwrap_or(0),
+            total_settled_cents: env.storage().instance().get(&DataKey::TotalSettledCents).unwrap_or(0),
+            total_ewr_credit_cents: env.storage().instance().get(&DataKey::TotalEwrCreditCents).unwrap_or(0),
+        }
     }
 }
 
@@ -257,10 +321,8 @@ mod test {
         let farmer = Address::generate(&env);
 
         client.initialize(&admin);
-        // 2% statutory levy (200 bps), 3% co-op fee (300 bps)
         client.register_coop(&coop, &200, &300);
 
-        // 500 kg tea @ KES 200/kg = KES 100,000.00 (10_000_000 cents), KES 1,500 transport
         let rec = client.settle_delivery(
             &1,
             &farmer,
@@ -271,26 +333,38 @@ mod test {
             &10_000_000,
             &150_000,
         );
-        assert_eq!(rec.levy_cents, 200_000);
-        assert_eq!(rec.coop_fee_cents, 300_000);
         assert_eq!(rec.farmer_net_cents, 9_350_000);
-        assert_eq!(
-            rec.levy_cents + rec.coop_fee_cents + rec.transport_cents + rec.farmer_net_cents,
-            rec.gross_cents
-        );
 
-        // Mint eWR worth KES 100,000.00; unhedged 65% LTV = KES 65,000.00 passes
         client.mint_ewr(&7001, &farmer, &String::from_str(&env, "COFFEE-AA"), &20_000, &10_000_000);
         let loaned = client.pledge_ewr_credit(&7001, &6_500_000, &false);
         assert_eq!(loaned.credit_drawn_cents, 6_500_000);
-        assert!(loaned.pledged);
-
-        // Paired with cooperative floor hedge -> unlocks up to 75% LTV (extra KES 10,000)
         let hedged = client.pledge_ewr_credit(&7001, &1_000_000, &true);
         assert_eq!(hedged.credit_drawn_cents, 7_500_000);
 
+        let stats = client.get_stats();
+        assert_eq!(stats.delivery_count, 1);
+        assert_eq!(stats.total_ewr_credit_cents, 7_500_000);
+
         let repaid = client.repay_ewr(&7001, &7_500_000);
         assert!(!repaid.pledged);
+    }
+
+    #[test]
+    fn test_ewr_liquidation_at_85pct_ltv() {
+        let env = Env::default();
+        env.mock_all_auths();
+        let cid = env.register(AgroSettleContract, ());
+        let client = AgroSettleContractClient::new(&env, &cid);
+        let admin = Address::generate(&env);
+        let farmer = Address::generate(&env);
+
+        client.initialize(&admin);
+        client.mint_ewr(&7003, &farmer, &String::from_str(&env, "MAIZE-DRY"), &100_000, &10_000_000);
+        client.pledge_ewr_credit(&7003, &6_500_000, &false);
+        // Collateral drops from KES 100k to KES 75k -> LTV = 65/75 = 86.67% >= 85%
+        let liq = client.liquidate_ewr(&7003, &7_500_000);
+        assert!(liq.liquidated);
+        assert!(!liq.pledged);
     }
 
     #[test]

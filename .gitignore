@@ -5,12 +5,10 @@ target/
 .env
 .env.*
 !.env.example
-node_modules/
-apps/web/build/
-apps/web/.svelte-kit/
 __pycache__/
 *.pyc
 *.db
+.pytest_cache/
 .DS_Store
 *:Zone.Identifier
 deployments/testnet-secrets.json
